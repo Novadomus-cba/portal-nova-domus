@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nova Domus">
+<meta property="og:title" content="Estudio 8 — Música funcional para recepción y espera · PY-2026-062">
+<meta property="og:description" content="Proyecto de Tecnológica Integral: ocho parlantes de techo en la recepción y la zona de espera, frente a las puertas de los despachos, y un amplificador con streaming. Opcional: programación por horario. Nova Domus.">
+<meta property="og:url" content="https://novadomus-cba.github.io/portal-nova-domus/propuestas/py-2026-062-estudio-8-sonido.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/Novadomus-cba/portal-nova-domus/main/propuestas/og/py-2026-062-estudio-8-sonido.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="py-codigo" content="PY-2026-062">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio 8 · Música funcional · PY-2026-062 · Nova Domus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141E61;--navy-deep:#0B132B;--grey:#787A91;--cream:#FDFBF0;--gold:#C8A96E;
+--red:#B5453A;--body:#EDEAE0;
+--fd:'Michroma',Arial,sans-serif;--fb:'Inter',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html{overflow-x:hidden}
+body{margin:0;background:var(--navy-deep);color:var(--body);font-family:var(--fb);
+font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,.eyebrow,.figure{font-family:var(--fd);text-transform:uppercase;letter-spacing:2px;
+font-weight:400}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0}
+h2{font-size:clamp(18px,3.2vw,24px);letter-spacing:2.5px;margin:0 0 6px}
+h3{font-family:var(--fb);font-weight:600;font-size:16px;margin:0 0 6px}
+p{color:var(--body);margin:0 0 12px}
+a{color:var(--gold);text-decoration:none}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;margin:0 0 8px}
+.logo-plate{background:var(--cream);border-radius:18px;padding:16px 22px;display:inline-flex;align-items:center;gap:14px;margin-bottom:8px}
+.logo-plate .mark svg{width:52px;height:52px;display:block;transform:none}
+.logo-plate .mark svg *{fill:var(--navy-deep)!important}
+.logo-plate .wordmark{color:var(--navy-deep)!important;font-size:17px}
+.logo-plate .descriptor{color:var(--navy)!important;opacity:.65}
+.lead{color:var(--grey);font-size:15px;max-width:640px}
+.hint{color:var(--gold);font-size:13px;margin:16px 0 10px;opacity:.9}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.sec{padding:64px 0;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:56px}
+button{background:transparent;appearance:none;-webkit-appearance:none;border:0;
+color:inherit;font:inherit;cursor:pointer}
+
+/* motivo del tunel, textura decorativa (no es el logo) */
+.tunnel{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.16}
+.tunnel i{position:absolute;top:50%;left:50%;border:1px solid var(--gold);
+transform:translate(-50%,-50%)}
+
+/* HERO */
+header{position:relative;padding:86px 0 62px;overflow:hidden;
+background:radial-gradient(120% 90% at 50% 0%,#16205e 0%,var(--navy-deep) 62%)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+.mark{width:52px;height:52px;flex:0 0 52px}
+.mark svg{width:100%;height:100%;transform:none}
+.wordmark{font-family:var(--fd);font-size:15px;letter-spacing:3px;line-height:1.2}
+.descriptor{display:block;font-size:8.5px;letter-spacing:2.6px;
+color:var(--grey);margin-top:4px;white-space:nowrap}
+.py{color:var(--gold);font-family:var(--fd);font-size:12px;letter-spacing:2.5px;
+margin-bottom:14px}
+.claim{color:var(--gold);font-size:14px;margin-top:18px}
+.tagline{color:var(--grey);font-size:13px;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.meta span{border:1px solid rgba(200,169,110,.35);border-radius:999px;
+padding:6px 14px;font-size:12px;color:var(--body)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(11,19,43,.94);
+backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0 14px;overflow-x:auto;
+scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;min-height:46px;line-height:46px;padding:0 12px;font-size:12.5px;
+color:var(--grey);white-space:nowrap}
+nav a.on{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+
+/* resumen ejecutivo */
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+margin:26px 0}
+.kpi{border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:18px}
+.kpi .figure{color:var(--gold);font-size:24px;display:block;margin-bottom:6px}
+.kpi small{color:var(--grey);font-size:12px;line-height:1.4;display:block}
+
+/* dispositivos */
+.devs{display:grid;gap:12px}
+.dev{border:1px solid rgba(255,255,255,.11);border-radius:14px;overflow:hidden;
+background:rgba(255,255,255,.02)}
+.dev-head,.rub-head{display:flex;align-items:center;gap:12px;width:100%;
+min-height:60px;padding:14px 18px;text-align:left}
+.device-grid .dev-head{flex-wrap:wrap}
+.device-grid .dev-head .arr{margin-left:auto}
+.device-grid .dev-title{min-width:65%}
+.dev-title{flex:1;font-weight:600;font-size:15px}
+.arr{color:var(--gold);font-size:15px;transition:transform .3s}
+.tap-badge:not(.gone)~.arr{animation:bob 1.6s ease-in-out infinite}
+.open .arr{transform:rotate(180deg);animation:none}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+.dev-body,.rub-body{max-height:0;overflow:hidden;transition:max-height .34s ease}
+.dev-body p{padding:0 18px 16px;margin:0;color:var(--body)}
+.tap-badge{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;
+color:var(--gold);border:1px solid rgba(200,169,110,.5);border-radius:999px;
+padding:3px 9px;animation:pulse 2.6s ease-in-out infinite;white-space:nowrap}
+.tap-badge.dark{color:var(--navy);border-color:rgba(20,30,97,.45)}
+.tap-badge.gone{display:none}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* tira de fotos */
+.strip{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+margin-top:22px}
+.strip figure{margin:0;border:1px solid rgba(255,255,255,.1);border-radius:12px;
+padding:12px;background:var(--cream);text-align:center}
+.strip img{width:100%;height:104px;object-fit:contain;display:block}
+.strip figcaption{font-size:10.5px;color:#5d6078;margin-top:8px;line-height:1.35}
+
+/* comparativas switch */
+.sw{display:flex;gap:8px;margin:18px 0;box-shadow:0 0 0 0 rgba(200,169,110,.5);
+animation:glow 2.6s ease-in-out infinite;border-radius:999px;width:fit-content}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(200,169,110,0)}
+50%{box-shadow:0 0 0 7px rgba(200,169,110,.14)}}
+.sw button{min-height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.18);
+border-radius:999px;font-size:13px;color:var(--grey)}
+.sw button.on{border-color:var(--gold);color:var(--gold)}
+.cmp{border:1px solid var(--red);border-left-width:3px;border-radius:14px;padding:20px}
+.cmp.good{border-color:var(--gold);border-left-color:var(--gold)}
+.cmp h3{color:var(--red)} .cmp.good h3{color:var(--gold)}
+.cmp ul{margin:10px 0 0;padding-left:20px} .cmp li{margin:6px 0}
+
+/* escenas */
+.scene{border:1px solid rgba(255,255,255,.11);border-radius:16px;overflow:hidden}
+.scene-view{height:170px;transition:background .6s ease;
+background:var(--sc,linear-gradient(160deg,#2b3a7a,#0B132B))}
+.scene-body{padding:18px}
+.slider{width:100%;margin-top:14px;accent-color:var(--gold)}
+.slabel{font-size:12.5px;color:var(--grey);display:flex;justify-content:space-between}
+
+/* inversion */
+.section-light{background:var(--cream);color:var(--navy-deep);padding-left:clamp(24px,5vw,64px);padding-right:clamp(24px,5vw,64px)}
+.sec.section-light{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+padding-left:calc(50vw - 50% + clamp(24px,5vw,64px));padding-right:calc(50vw - 50% + clamp(24px,5vw,64px))}
+.section-light p{color:#3a3d4a}
+.section-light h2,.section-light h3{color:var(--navy)}
+.section-light .eyebrow{color:var(--navy);opacity:.65}
+.section-light .lead{color:#5d6078}
+.section-light .hint{color:var(--navy);opacity:.75}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:24px 0 16px;
+background:rgba(20,30,97,.1)}
+.seg{display:block}
+.seg:nth-child(1){background:#141E61} .seg:nth-child(2){background:#2b3a86}
+.seg:nth-child(3){background:#4a5aa8} .seg:nth-child(4){background:#7c86c2}
+.seg:nth-child(5){background:#a9b0d6} .seg:nth-child(6){background:var(--gold)}
+.legend{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:7px;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));font-size:13px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:8px}
+.d0{background:#141E61}.d1{background:#2b3a86}.d2{background:#4a5aa8}
+.d3{background:#7c86c2}.d4{background:#a9b0d6}.d5{background:var(--gold)}
+.rub{border:1px solid rgba(20,30,97,.16);border-radius:14px;margin-bottom:10px;
+background:#fff}
+.rub-name{flex:1;font-weight:600}
+.rub-val{font-family:var(--fd);font-size:13px;color:var(--navy);letter-spacing:1.2px}
+.section-light .arr{color:var(--navy)}
+/* DEVICE CARDS por sistema - foto visible solo al desplegar */
+.device-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0 8px}
+@media(min-width:700px){.device-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.device-grid{grid-template-columns:repeat(3,1fr)}}
+.dc-qty{display:block;color:var(--gold);font-size:12px;font-weight:600;margin-top:3px}
+.section-light .dc-qty{color:var(--navy)}
+.section-light .dev{background:rgba(20,30,97,.045);border-color:rgba(20,30,97,.13)}
+.dev-body-flex{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;padding:0 18px 16px}
+.dc-photo{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:8px;flex-shrink:0;padding:6px}
+.dc-photo-pend{width:84px;height:84px;border-radius:8px;background:rgba(200,169,110,.1);border:1px dashed rgba(200,169,110,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:var(--grey);flex-shrink:0;padding:6px}
+.dc-desc{color:var(--grey);font-size:12.5px;flex:1;min-width:150px;margin:0}
+.section-light .dc-desc{color:#5d6078}
+.calc-box{border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:18px 20px;margin:20px 0;
+box-shadow:0 0 0 0 rgba(200,169,110,.5);animation:glow 2.6s ease-in-out infinite}
+.section-light .calc-box{border-color:rgba(20,30,97,.14)}
+/* overrides de contraste para .step/.tbl/.cmp cuando la seccion pasa a fondo claro */
+.section-light .step{border-left-color:var(--navy)}
+.section-light .step b{color:var(--navy)}
+.section-light .tbl th,.section-light .tbl td{border-bottom-color:rgba(20,30,97,.1)}
+.section-light .tbl th{color:var(--navy);opacity:.65}
+.section-light .tbl td:nth-child(2){color:var(--navy)}
+.section-light .tbl td:nth-child(3){color:#5d6078}
+.section-light .cmp.good{border-color:var(--navy);border-left-color:var(--navy)}
+.section-light .cmp.good h3{color:var(--navy)}
+.section-light .vbox{background:rgba(20,30,97,.05)!important;border-left-color:var(--navy)!important;border-color:rgba(20,30,97,.25)!important}
+.section-light .vbox h3{color:var(--navy)}
+.section-light .sw button.on{border-color:var(--navy);color:var(--navy)}
+.cav-val{color:var(--gold);font-weight:600}
+.section-light .cav-val{color:var(--navy)}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rub-body table{width:100%;min-width:430px;border-collapse:collapse;font-size:13px}
+.rub-body th{text-align:left;font-weight:600;color:var(--navy);font-size:11px;
+text-transform:uppercase;letter-spacing:.8px;padding:10px 18px;
+border-top:1px solid rgba(20,30,97,.1)}
+.rub-body td{padding:10px 18px;border-top:1px solid rgba(20,30,97,.07);color:#3a3d4a}
+.num{text-align:right;white-space:nowrap}
+/* mobile: se oculta la columna Subtotal (es cant x precio, y el total del rubro
+   ya esta en la cabecera) para no dejar una tabla cortada */
+@media(max-width:560px){
+.rub-body table{min-width:0}
+.rub-body th:nth-child(4),.rub-body td:nth-child(4){display:none}
+.rub-body th,.rub-body td{padding:10px 14px}}
+.iva{color:#7a7d8c;font-size:11px}
+.totals{margin-top:30px;border-top:2px solid var(--navy);padding-top:16px}
+.trow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;font-size:14px}
+.trow.big{border-top:1px solid rgba(20,30,97,.2);margin-top:10px;padding-top:16px;
+font-family:var(--fd);font-size:clamp(15px,3vw,19px);letter-spacing:1.5px;color:var(--navy)}
+.trow.sub{color:#5d6078;font-size:13px}
+
+/* pagos */
+.pay{display:grid;gap:12px}
+.stage{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;
+display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.stage b{color:var(--gold);font-family:var(--fd);font-size:14px;letter-spacing:1.2px;
+overflow-wrap:anywhere}
+.chk{display:flex;gap:11px;align-items:flex-start;margin-top:18px;font-size:13.5px;
+border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:15px 17px}
+.chk input{width:20px;height:20px;accent-color:var(--gold);flex:0 0 20px;margin-top:1px}
+
+/* responsable */
+.flow{display:grid;gap:0;margin:22px 0}
+.step{display:flex;gap:14px;align-items:flex-start;border-left:2px solid var(--gold);
+padding:10px 0 10px 16px}
+.step b{color:var(--gold);font-family:var(--fd);font-size:11px;letter-spacing:1.6px;
+flex:0 0 26px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.tbl th,.tbl td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.1);
+text-align:left;vertical-align:top}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--grey);
+font-weight:600}
+.tbl td:nth-child(2){color:var(--gold)}
+.tbl td:nth-child(3){color:var(--grey)}
+
+/* marcas */
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.pill{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.18);
+border-radius:999px;font-size:12.5px;color:var(--body)}
+.pill.on{border-color:var(--gold);color:var(--gold)}
+.pill.fixed{border-color:var(--gold);color:var(--gold);cursor:default;
+background:rgba(200,169,110,.08)}
+.ficha{display:none;border:1px solid rgba(255,255,255,.12);border-radius:14px;
+padding:20px;margin-top:12px}
+.ficha.on{display:block}
+.vid{position:relative;padding-top:56.25%;margin-top:14px;border-radius:12px;
+overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pend{color:var(--grey);font-size:13px;border:1px dashed rgba(255,255,255,.18);
+border-radius:10px;padding:14px;margin:14px 0 0}
+
+/* valor-box */
+.vbox{border:1px solid rgba(200,169,110,.4);border-left:3px solid var(--gold);
+border-radius:14px;padding:20px;margin:22px 0;background:rgba(200,169,110,.05)}
+.vbox h3{color:var(--gold)}
+
+/* cta */
+.cta{text-align:center;padding:70px 0}
+.btn{display:inline-block;min-height:54px;line-height:54px;padding:0 34px;
+border-radius:999px;background:var(--gold);color:var(--navy-deep);font-weight:700;
+font-size:15px;margin-top:8px}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+
+/* progreso */
+#badge{position:fixed;right:16px;bottom:16px;width:56px;height:56px;z-index:60;
+border-radius:50%;background:rgba(11,19,43,.9);display:grid;place-items:center;
+border:1px solid rgba(200,169,110,.35)}
+.ring-svg{position:absolute;inset:0;width:56px;height:56px;transform:rotate(-90deg)}
+.ring-svg circle{fill:none;stroke-width:2}
+#badge .mark{width:26px;height:26px;flex:0 0 26px}
+
+footer{border-top:1px solid rgba(255,255,255,.1);padding:34px 0;font-size:12.5px;
+color:var(--grey)}
+footer b{color:var(--gold);font-family:var(--fd);letter-spacing:2px;font-size:11.5px}
+
+
+
+/* ============================================================
+   CAPA MOBILE OBLIGATORIA  (28/08/2026)
+   No es mobile-first: es el piso de legibilidad en celular.
+   Solo CSS aditivo — no toca ninguna cifra ni la estructura de datos.
+   ============================================================ */
+@media(max-width:640px){
+
+  /* 4.1 Fin del estrangulamiento de 92px: section-light aporta el aire,
+     el .wrap interno lo anula (antes se sumaban 24+22 por lado). */
+  .sec.section-light{padding-left:calc(50vw - 50% + 18px);padding-right:calc(50vw - 50% + 18px)}
+  .section-light{padding-left:18px;padding-right:18px}
+  .sec.section-light .wrap{padding-left:0;padding-right:0}
+  .wrap{padding:0 18px}
+
+  /* 4.2 Etapas de pago en columna: el monto deja de pelear con el titulo */
+  .stage{flex-direction:column;align-items:flex-start;gap:6px;padding:15px 16px}
+  .stage>span{width:100%}
+  .stage .num,.stage>b{align-self:flex-start}
+
+  /* 4.3 Totales: la cifra baja de linea en vez de comprimir la etiqueta */
+  .trow{flex-wrap:wrap;gap:2px 12px}
+  .trow>span:first-child{flex:1 1 100%}
+  .trow>span:last-child,.trow>b{margin-left:auto;font-variant-numeric:tabular-nums}
+  .trow.big{font-size:16px;letter-spacing:1px;line-height:1.3}
+
+  /* 4.4 Tabla comparativa apilada: cada fila es una tarjeta con sus etiquetas.
+     Requiere data-label en las celdas de columna 2 y 3. */
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border:1px solid rgba(20,30,97,.16);border-radius:12px;padding:12px 14px;
+    margin-bottom:10px;background:#fff}
+  .tbl td{border:0;padding:4px 0}
+  .tbl td:first-child{font-weight:600;color:var(--navy);font-size:13px;
+    text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+  .tbl td[data-label]::before{content:attr(data-label);display:block;font-size:10.5px;
+    text-transform:uppercase;letter-spacing:.9px;color:var(--navy);opacity:.55;margin-bottom:1px}
+  .tbl td[data-label="Con Nova Domus"]{color:var(--navy);font-weight:600}
+
+  /* 4.5 Tablas de Inversion: se recupera el scroll horizontal como escape.
+     Se sigue ocultando Subtotal (el total del rubro ya esta en la cabecera). */
+  .rub-body table{min-width:340px;font-size:13.5px}
+  .rub-body th,.rub-body td{padding:9px 12px}
+  .rub-body th:nth-child(4),.rub-body td:nth-child(4){display:none}
+  .tw{overflow-x:auto}
+
+  /* 4.6 Piso de legibilidad. Ningun texto de lectura por debajo de 12px. */
+  body{font-size:15.5px}
+  .descriptor{font-size:9.5px;letter-spacing:1.8px;white-space:normal}
+  .dc-desc,.lead,.iva{font-size:13px}
+  .strip figcaption{font-size:11.5px}
+  .tap-badge{font-size:10.5px}
+  .rub-body th,.tbl th{font-size:11.5px}
+  .kpi small,.slabel,.tagline{font-size:12.5px}
+  footer{font-size:13px}
+
+  /* 4.7 Aire vertical y respiro para el badge fijo */
+  .sec{padding:44px 0}
+  .cta{padding:52px 0}
+  footer{padding:30px 0 90px}
+
+  /* 4.8 Controles: nada de switches al 96% del ancho */
+  .sw{width:100%;flex-wrap:wrap}
+  .sw button{flex:1 1 auto;padding:0 14px;font-size:12.5px}
+  .logo-plate{padding:14px 16px;gap:11px}
+  .logo-plate .mark svg,.mark,.mark svg{width:46px;height:46px}
+  .mark{flex:0 0 46px}
+  .wordmark{font-size:15px;letter-spacing:2.2px}
+
+  /* 4.9 Grillas que no deben partirse en columnas de 80px */
+  .kpis{grid-template-columns:1fr 1fr;gap:11px}
+  .kpi{padding:15px}
+  .legend{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .dev-body-flex{gap:12px}
+  .step{padding:9px 0 9px 14px}
+
+  /* 4.10 Red de seguridad: ninguna palabra larga rompe el layout */
+  h1,h2,h3,.figure,.rub-name,.rub-val,.dev-title{overflow-wrap:anywhere}
+}
+
+/* Pantallas muy angostas (iPhone SE / 320px) */
+@media(max-width:360px){
+  .kpis{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  h1{font-size:24px}
+  .wordmark{font-size:13.5px;letter-spacing:1.8px}
+}
+
+
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}}
+@media print{
+body{background:#fff;color:#111}
+nav,#badge,.sw,.slider,.tap-badge,.hint,.btn,.chk{display:none!important}
+.dev-body,.rub-body{max-height:none!important}
+.ficha{display:block!important} .vid{display:none}
+header{background:#fff;color:#111} h1,h2,.eyebrow,.py{color:#141E61!important}
+p,.lead{color:#333!important} .sec{padding:22px 0;break-inside:avoid}
+.dev,.rub,.kpi{break-inside:avoid}
+.tbl,.tbl tbody{display:table} .tbl tr{display:table-row} .tbl td{display:table-cell}
+.tbl thead{position:static;width:auto;height:auto;clip-path:none}
+.tbl td[data-label]::before{display:none}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+
+
+
+/* ===== PY-2026-062 ===== */
+.rub-val{white-space:nowrap}
+.rub-name{min-width:0}
+.note{font-size:13px;color:#5d6078;margin:12px 0 0}
+.who{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.who{grid-template-columns:1fr 1fr}}
+.who .vbox{margin:0}
+.who ul{margin:8px 0 0;padding-left:20px}
+.who li{margin:5px 0;font-size:14px}
+.section-light .who li{color:#3a3d4a}
+.asum{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.asum li{border:1px dashed rgba(200,169,110,.45);border-radius:12px;padding:12px 14px 12px 42px;position:relative;font-size:14px}
+.asum li::before{content:"?";position:absolute;left:13px;top:12px;width:18px;height:18px;border-radius:50%;
+border:1px solid var(--gold);color:var(--gold);font-size:12px;line-height:16px;text-align:center}
+.asum li b{color:var(--gold);font-weight:600}
+.plano{margin:18px 0 10px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#fff}
+.plano img{width:100%;height:auto;display:block}
+.plano figcaption{font-size:12.5px;color:#5d6078;padding:10px 14px;border-top:1px solid rgba(20,30,97,.1);background:var(--cream)}
+.plano-dl{display:inline-block;margin-top:8px;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:600;font-size:14px;text-decoration:none}
+.stg-card input:disabled{opacity:1}
+/* selector de bloques que se suman */
+.stg-list{display:grid;gap:12px;margin:22px 0 8px}
+.stg-card{display:flex;gap:14px;align-items:flex-start;border:1.5px solid rgba(20,30,97,.18);border-radius:14px;
+padding:16px 18px;background:#fff;cursor:pointer;min-height:48px;transition:opacity .2s,border-color .2s;
+box-shadow:0 0 0 0 rgba(20,30,97,.4)}
+.stg-card.on{border-color:var(--navy)}
+.stg-card:not(.on){opacity:.62}
+.stg-card.glow{animation:glown 2.6s ease-in-out infinite}
+@keyframes glown{0%,100%{box-shadow:0 0 0 0 rgba(20,30,97,0)}50%{box-shadow:0 0 0 7px rgba(20,30,97,.10)}}
+.stg-card input{width:22px;height:22px;accent-color:var(--navy);flex:0 0 22px;margin-top:2px}
+.stg-card .txt{flex:1;min-width:0}
+.stg-card .t{font-weight:600;color:var(--navy);font-size:15px;display:block}
+.stg-card .d{font-size:13px;color:#5d6078;display:block;margin-top:2px}
+.stg-card .v{font-family:var(--fd);font-size:13px;color:var(--navy);letter-spacing:1.2px;white-space:nowrap}
+.stg-sub{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 18px 14px;font-size:13px;color:#5d6078;border-top:1px solid rgba(20,30,97,.07)}
+.stg-sub b{color:var(--navy);font-weight:600}
+.rub.off{opacity:.45}
+.rub .rub-tag{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5d6078;margin-right:6px}
+.seg.sA{background:#141E61}.seg.sB{background:#7c86c2}
+.dA{background:#141E61}.dB{background:#7c86c2}
+.pay-group{margin-top:18px}
+.pay-group h3{color:var(--gold);font-size:14px;letter-spacing:.4px;margin:0 0 10px}
+.pay-empty{border:1px dashed rgba(255,255,255,.2);border-radius:14px;padding:18px;color:var(--grey)}
+.stage .ref{display:block;font-style:normal;color:var(--gold);font-size:12.5px;margin-top:4px}
+@media(max-width:640px){
+  .dev-head,.rub-head{flex-wrap:wrap}
+  .dev-head .tap-badge,.rub-head .tap-badge{order:9}
+  .rub-head{gap:8px 12px}
+  .rub-name{flex:1 1 100%}
+  .rub-head .rub-val{margin-left:auto}
+  .rub-body .iva{display:block}
+  .stg-card{flex-wrap:wrap;padding:14px 15px}
+  .stg-card .v{flex:1 1 100%;text-align:right}
+}
+@media print{.stg-card input{display:none!important}}
+</style>
+<script>
+function imgErr(img){
+  var d=document.createElement('div');
+  d.className='dc-photo-pend'; d.innerHTML='Foto<br>pendiente';
+  img.replaceWith(d); if(window.refit) refit();
+}
+</script>
+</head><body>
+<header>
+  <div class="tunnel" aria-hidden="true">
+    <i style="width:120vw;height:120vw;border-radius:34%"></i>
+    <i style="width:86vw;height:86vw;border-radius:34%"></i>
+    <i style="width:54vw;height:54vw;border-radius:34%"></i>
+  </div>
+  <div class="wrap" style="position:relative">
+    <div class="brand logo-plate">
+      <span class="mark"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ width="500.000000pt" height="500.000000pt" viewBox="0 0 500.000000 500.000000"
+ preserveAspectRatio="xMidYMid meet">
+<metadata>
+Created by potrace 1.16, written by Peter Selinger 2001-2019
+</metadata>
+<g transform="translate(0.000000,500.000000) scale(0.100000,-0.100000)"
+fill="#0b132b" stroke="none">
+<path d="M500 3789 l0 -515 174 -57 c96 -31 179 -57 185 -57 8 0 11 120 11
+388 l0 387 -185 185 -185 185 0 -516z M1190 3883 c0 -5 93 -102 208 -216 l207
+-207 238 0 c130 0 237 2 237 4 0 2 -40 98 -89 213 l-90 208 -355 3 c-196 1
+-356 -1 -356 -5z M2130 3876 c0 -8 35 -103 79 -213 l79 -198 275 -3 275 -2 47
+122 c26 68 63 161 81 207 19 47 34 89 34 93 0 4 -196 8 -435 8 -367 0 -435 -2
+-435 -14z M3211 3868 c-5 -13 -45 -108 -90 -213 l-80 -190 242 -3 242 -3 202
+208 c112 114 203 211 203 216 0 4 -160 7 -355 7 l-355 0 -9 -22z M3857 3522
+l-197 -197 0 -179 0 -178 28 7 c15 3 105 31 200 62 l172 55 0 314 c0 173 -1
+314 -3 314 -1 0 -91 -89 -200 -198z M1540 2876 l0 -215 78 -23 77 -24 3 160 3
+159 -73 76 c-40 42 -76 78 -80 79 -5 2 -8 -93 -8 -212z M500 2574 c0 -385 3
+-485 13 -482 6 3 90 31 185 62 l172 58 -2 370 -3 370 -170 54 c-93 30 -175 54
+-182 54 -10 0 -13 -102 -13 -486z M2076 2958 c69 -83 56 -78 182 -78 l114 0
+-6 25 c-3 13 -11 36 -16 50 l-10 25 -141 0 -142 0 19 -22z M2400 2976 c0 -2 9
+-25 20 -50 l19 -46 139 0 c153 0 153 0 170 63 l10 37 -179 0 c-98 0 -179 -2
+-179 -4z M2807 2945 c-30 -63 -28 -65 82 -65 55 0 106 3 115 6 8 3 31 26 51
+50 l36 44 -133 0 -134 0 -17 -35z M3087 2888 l-48 -43 3 -106 3 -106 48 14 47
+14 0 134 c0 74 -1 135 -3 135 -1 0 -24 -19 -50 -42z M3848 2817 l-188 -61 0
+-177 0 -177 28 -10 c53 -21 355 -122 363 -122 5 0 9 137 9 305 0 238 -3 305
+-12 304 -7 -1 -97 -29 -200 -62z M2090 2580 c0 -78 2 -91 19 -100 34 -18 39
+-12 46 61 7 68 6 72 -21 100 -15 16 -31 29 -36 29 -4 0 -8 -40 -8 -90z M2310
+2622 c0 -20 39 -42 73 -42 37 0 42 5 31 34 -4 12 -20 16 -55 16 -27 0 -49 -4
+-49 -8z M2440 2621 c0 -33 14 -41 71 -41 32 0 59 4 59 9 0 5 3 16 6 25 5 14
+-4 16 -65 16 -39 0 -71 -4 -71 -9z M2590 2611 c-15 -30 -14 -31 38 -31 38 1
+50 5 65 25 l18 25 -55 0 c-44 0 -57 -4 -66 -19z M2717 2582 c-11 -12 -17 -36
+-17 -64 0 -41 2 -46 20 -41 17 5 20 14 20 64 0 33 -2 59 -3 59 -2 0 -11 -8
+-20 -18z M3073 2588 l-33 -11 0 -102 0 -103 31 -11 c69 -24 69 -25 69 114 0
+138 2 135 -67 113z M1540 2360 c0 -229 -8 -214 95 -177 l60 22 0 159 0 160
+-60 18 c-103 31 -95 46 -95 -182z M2713 2453 c-19 -7 -17 -89 2 -97 12 -4 15
+5 15 49 0 30 -1 55 -2 54 -2 0 -9 -3 -15 -6z M2090 2360 c0 -72 2 -80 19 -80
+45 0 51 9 51 76 0 52 -3 65 -19 74 -45 24 -51 15 -51 -70z M2690 2290 c0 -27
+7 -51 21 -68 l20 -26 -3 64 c-2 52 -6 65 -20 68 -15 3 -18 -4 -18 -38z M3040
+2211 l0 -107 50 -49 50 -49 0 140 0 140 -50 16 -50 16 0 -107z M2113 2238
+c-21 -10 -23 -18 -23 -100 0 -48 4 -88 9 -88 5 0 20 15 35 34 22 29 26 45 26
+100 0 70 -4 75 -47 54z M3670 2102 c0 -49 -2 -129 -5 -178 l-6 -89 200 -205
+200 -205 1 321 0 321 -182 61 c-101 34 -189 62 -195 62 -10 0 -13 -24 -13 -88z
+M1613 2093 l-73 -25 0 -219 c0 -120 3 -219 8 -219 4 0 40 33 80 73 l72 72 0
+173 c0 94 -3 172 -7 171 -5 0 -41 -12 -80 -26z M2151 2048 c-17 -18 -31 -35
+-31 -38 0 -3 38 -4 86 -2 80 3 86 5 95 28 15 41 12 44 -55 44 -60 0 -67 -2
+-95 -32z M2340 2050 c-7 -17 -10 -33 -8 -36 3 -2 55 -3 115 -2 l109 3 -8 33
+-9 32 -93 0 -94 0 -12 -30z M2575 2063 c4 -10 9 -26 12 -35 4 -14 21 -17 94
+-20 49 -2 89 1 89 5 0 5 -13 22 -29 38 -27 27 -35 29 -101 29 -65 0 -71 -2
+-65 -17z M681 1942 l-174 -57 2 -488 c1 -269 5 -495 8 -504 4 -11 55 34 179
+158 l174 174 0 387 c0 214 -3 388 -7 387 -5 0 -86 -26 -182 -57z M1673 1654
+c-40 -42 -73 -80 -73 -85 0 -5 95 -9 215 -9 l216 0 34 76 c19 42 35 80 35 85
+0 5 -80 9 -177 9 l-178 0 -72 -76z M2186 1722 c-15 -25 -55 -146 -50 -153 8
+-13 574 -12 574 1 0 6 -14 44 -31 85 l-32 75 -228 0 c-125 0 -230 -4 -233 -8z
+M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
+-67 85 l-66 76 -184 0 -184 0 7 -22z M804 898 l-179 -183 519 -3 c286 -1 523
+1 526 5 8 10 150 346 150 356 0 4 -188 7 -418 7 l-419 0 -179 -182z M2021
+1058 c-5 -13 -41 -95 -80 -182 -39 -88 -69 -161 -68 -162 1 -2 313 -6 691 -10
+676 -7 689 -7 682 12 -40 108 -143 342 -155 352 -11 9 -134 12 -538 12 l-523
+0 -9 -22z M3300 1071 c0 -5 36 -89 79 -187 l80 -179 233 -2 c128 -2 360 1 516
+5 l282 7 -177 183 -178 182 -417 0 c-234 0 -418 -4 -418 -9z"/>
+</g>
+</svg></span>
+      <span><span class="wordmark">NOVA DOMUS</span>
+        <span class="descriptor">INTEGRACIÓN TECNOLÓGICA</span></span>
+    </div>
+    <p class="py">PY-2026-062 · PROPUESTA COMERCIAL</p>
+    <h1>Estudio 8</h1>
+    <p class="claim">Música funcional para la recepción y la zona de espera</p>
+    <p class="tagline">Del cable a la app</p>
+    <p class="lead" style="margin-top:16px">Proyecto de Tecnológica Integral para sumar sonido de
+      fondo en las áreas comunes del estudio: ocho parlantes embutidos en el cielorraso de la
+      recepción y la zona de espera, tres de ellos frente a las puertas de los despachos y de la
+      oficina, y un amplificador con streaming dentro del mueble de guardado. Nada dentro de los
+      despachos.</p>
+    <div class="meta">
+      <span>Estudio 8 · Córdoba</span><span>Proyecto de Moraschi Arq &amp; Design</span>
+      <span>8 parlantes de techo</span><span>Programación por horario, opcional</span>
+    </div>
+  </div>
+</header>
+
+<nav><ul>
+  <li><a href="#resumen" class="on">Resumen</a></li>
+  <li><a href="#plano">Plano</a></li>
+  <li><a href="#sistema">El sistema</a></li>
+  <li><a href="#horario">Opcional</a></li>
+  <li><a href="#conexion">Quién hace qué</a></li>
+  <li><a href="#responsable">Un solo responsable</a></li>
+  <li><a href="#inversion">Inversión</a></li>
+  <li><a href="#pago">Pago</a></li>
+  <li><a href="#supuestos">Supuestos</a></li>
+  <li><a href="#condiciones">Condiciones</a></li>
+  <li><a href="#respaldo">Respaldo</a></li>
+  <li><a href="#faq">FAQ</a></li>
+</ul></nav>
+
+<div class="wrap">
+
+<section class="sec" id="resumen" style="border-top:0">
+  <p class="eyebrow">Resumen ejecutivo</p>
+  <h2>60 segundos</h2>
+  <p class="lead">Lo esencial, si no querés leer el resto.</p>
+  <div class="kpis">
+    <div class="kpi"><span class="figure" data-n="8">8</span>
+      <small>parlantes embutidos en el cielorraso de la recepción y la espera</small></div>
+    <div class="kpi"><span class="figure" data-n="3">3</span>
+      <small>puertas con un parlante enfrente: los dos despachos y la oficina</small></div>
+    <div class="kpi"><span class="figure" data-n="0">0</span>
+      <small>parlantes dentro de despachos, oficina, cocina o baño</small></div>
+    <div class="kpi"><span class="figure" data-n="1">1</span>
+      <small>amplificador, dentro del mueble de guardado: nada a la vista</small></div>
+  </div>
+  <p><b>Qué pidió el estudio.</b> Parlantes en el cielorraso, únicamente en la recepción y la zona de
+    espera, ninguno dentro de las oficinas, para que el sonido de fondo acompañe la privacidad de
+    los despachos.</p>
+  <p><b>Qué proponemos.</b> Un sistema de música funcional: ocho parlantes de techo Episode repartidos
+    en la recepción y la espera, con tres de ellos frente a las puertas de los dos despachos y de la
+    oficina, y un amplificador VSSL MA.1 en el mueble de guardado de la recepción. Se maneja desde el
+    celular, con la app de música que ya usa el estudio, y queda con el volumen máximo limitado. Qué
+    se escucha lo elige el estudio.</p>
+  <p><b>Inversión.</b> Sistema de música <span class="cav-val" id="r-A"></span>, con equipos, mano de
+    obra especializada, programación y comisionado. Opcional, programación por horario
+    <span class="cav-val" id="r-B"></span>.</p>
+  <p><b>Próximo paso.</b> Confirmar la propuesta. Con eso le pasamos al electricista de la obra el
+    plano con la ubicación de cada parlante y lo que tiene que dejar previsto en el cielorraso y en
+    el mueble.</p>
+</section>
+
+<section class="sec" id="plano">
+  <p class="eyebrow">Plano de dispositivos</p>
+  <h2>Dónde va cada parlante</h2>
+  <p class="lead">Nuestra propuesta de ubicación sobre la planta de proyecto. Cada número de la
+    leyenda coincide con el plano. El mueble de guardado está marcado con borde punteado: su
+    ubicación exacta se confirma con el estudio.</p>
+  <figure class="plano">
+    <a href="planos/py-2026-062-plano-dispositivos-pb.png" target="_blank" rel="noopener">
+      <img src="planos/py-2026-062-plano-dispositivos-pb.png" alt="Planta de proyecto: ubicación propuesta de los ocho parlantes y del mueble del amplificador" loading="lazy"
+           onerror="this.parentElement.parentElement.style.display='none'"></a>
+    <figcaption>Recepción y zona de espera · tocá el plano para abrirlo en tamaño completo.</figcaption>
+  </figure>
+  <a class="plano-dl" href="planos/py-2026-062-plano-dispositivos.pdf" target="_blank" rel="noopener">Descargar en PDF A3 para el electricista</a>
+</section>
+
+<section class="sec" id="sistema">
+  <p class="eyebrow">01 — El sistema</p>
+  <h2>Música funcional en las áreas comunes</h2>
+  <p class="lead">El sonido sale del cielorraso, repartido en toda la recepción y la espera, con
+    refuerzo frente a cada puerta. Desde la sala no se ve ningún equipo.</p>
+  <div class="vbox">
+    <h3>Cómo se usa, todos los días</h3>
+    <p>Desde un celular conectado al WiFi del estudio se elige qué escuchar en la app de música
+      (Spotify, Apple Music por AirPlay o cualquier app con Google Cast) y se manda al amplificador.
+      El sonido sale por los ocho parlantes a la vez. El volumen máximo queda limitado en el
+      amplificador, para que acompañe sin molestar.</p>
+    <p style="margin:0">Qué se escucha, a qué volumen dentro de ese límite y en qué horario lo decide
+      el estudio: es su elección, no forma parte de nuestra intervención.</p>
+  </div>
+  <p class="hint">👆 Tocá cada equipo para ver qué hace</p>
+  <div class="devs device-grid" id="grid-A"></div>
+  <div class="devs" style="margin-top:22px">
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Cómo se conectan los ocho parlantes</span>
+      <span class="tap-badge">Tocá para abrir</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>El amplificador tiene dos canales. A cada canal van cuatro parlantes,
+        conectados de a dos en serie y esos dos pares en paralelo. Así cada canal ve la misma carga
+        que un solo parlante, que es la que el amplificador maneja con comodidad, y la potencia
+        alcanza de sobra para sonido de fondo. Cada parlante tiene su propio cable hasta el mueble,
+        y las conexiones se arman en una bornera dentro del mueble, no en el cielorraso: se pueden
+        medir y revisar sin bajar ningún parlante. Si un parlante falla, deja de sonar solo el par
+        al que pertenece y el resto sigue funcionando.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Por qué ocho y dónde</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Cinco reparten el sonido en la recepción y la zona de espera, y tres
+        van frente a las puertas del Despacho 01, del Despacho 02 y de la oficina con mesa de
+        reunión. Con ocho el sonido llega parejo a todo el espacio, sin un parlante que tenga que
+        sonar fuerte para cubrir un rincón. Los parlantes se venden de a pares, y ocho permiten la
+        conexión equilibrada de los dos canales.</p></div></article>
+  </div>
+</section>
+
+<section class="sec" id="horario">
+  <p class="eyebrow">02 — Opcional · Programación por horario</p>
+  <h2>Que se encienda y se apague solo</h2>
+  <p class="lead">Sin este opcional, la música se enciende y se apaga desde el celular, como se
+    describe arriba. Con él, un controlador Home Assistant en el mismo mueble le da la orden al
+    amplificador según el horario que defina el estudio.</p>
+  <div class="vbox">
+    <h3>Qué hace</h3>
+    <p>A la hora de apertura el controlador le pide al amplificador, por Google Cast, que reproduzca
+      la fuente que elija el estudio y le fija el volumen; a la hora de cierre lo apaga. Los días y
+      horarios se configuran en la entrega y se pueden cambiar después.</p>
+    <p style="margin:0"><b>Se prueba antes de comprar.</b> El amplificador no trae programación por
+      horario propia. Esta función la armamos y la probamos en banco con el amplificador del
+      proyecto antes de comprar el controlador. Si la prueba no da el resultado descripto, se lo
+      informamos al estudio antes de avanzar con este opcional.</p>
+  </div>
+  <p class="hint">👆 Tocá el equipo para ver qué hace</p>
+  <div class="devs device-grid" id="grid-B"></div>
+</section>
+
+</div>
+
+<div class="wrap">
+
+<section class="sec section-light" id="conexion">
+  <p class="eyebrow">03 — Quién hace qué</p>
+  <h2>Del cielorraso al mueble</h2>
+  <p class="lead">Nova Domus especifica, instala y programa. El cableado y las previsiones del
+    cielorraso y del mueble los deja la obra según nuestro plano.</p>
+  <div class="who">
+    <div class="vbox"><h3>Lo que hace Nova Domus</h3><ul>
+      <li>Plano con la ubicación de cada parlante e indicaciones de cableado para el electricista.</li>
+      <li>Colocación de los ocho parlantes y conexión en la bornera del mueble.</li>
+      <li>Instalación del amplificador en el mueble y conexión a la red del estudio.</li>
+      <li>Programación: conexión a la red, nombre del equipo para la app, volumen máximo limitado y
+        prueba con el estudio funcionando.</li>
+      <li>Con el opcional: instalación y programación del controlador y del horario.</li>
+      <li>Entrega documentada: cómo se usa desde el celular y la configuración que quedó.</li></ul></div>
+    <div class="vbox"><h3>Lo que deja lista la obra</h3><ul>
+      <li>Calado de cada parlante en el cielorraso (ø 20,8 cm, con 9,7 cm libres por encima), según
+        el plano.</li>
+      <li>Un cable de parlante 2×1,5 mm² desde cada parlante hasta el mueble, sin empalmes: ocho
+        tiradas.</li>
+      <li>En el mueble: tomacorriente, ventilación y un punto de red; dos si se suma la programación
+        por horario.</li>
+      <li>Todo según nuestra indicación, antes de que montemos los equipos.</li></ul></div>
+  </div>
+</section>
+
+<section class="sec section-light" id="responsable" style="border-top:0">
+  <p class="eyebrow">Por qué nosotros</p>
+  <h2>Un solo responsable</h2>
+  <p class="lead">Coordinar varios proveedores es la fuente real de fallas y demoras. Nova Domus
+    responde por todo lo que ejecuta: parlantes, amplificador y programación. La obra eléctrica la
+    hace el electricista de la obra; nosotros la especificamos y verificamos que esté lista antes de
+    montar.</p>
+  <div class="flow">
+    <div class="step"><b>01</b><span><strong>Especificación.</strong> Plano de ubicación e indicaciones para el electricista y el carpintero.</span></div>
+    <div class="step"><b>02</b><span><strong>Previsión de obra verificada.</strong> Calados, cables y mueble listos; lo revisamos antes de montar.</span></div>
+    <div class="step"><b>03</b><span><strong>Montaje.</strong> Parlantes, bornera y amplificador.</span></div>
+    <div class="step"><b>04</b><span><strong>Programación.</strong> Red, app de música y volumen máximo; horario si se suma el opcional.</span></div>
+    <div class="step"><b>05</b><span><strong>Entrega documentada y 12 meses de garantía.</strong> Prueba con el estudio funcionando.</span></div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Concepto</th><th>Con Nova Domus</th><th>Integrador tradicional</th></tr></thead>
+    <tbody>
+      <tr><td>Proveedores a coordinar</td><td data-label="Con Nova Domus">Uno, para equipos, instalación y programación</td><td data-label="Integrador tradicional">Vendedor de equipos, instalador y quien lo configura, por separado</td></tr>
+      <tr><td>Responsable ante una falla</td><td data-label="Con Nova Domus">Un único interlocutor, del parlante a la app</td><td data-label="Integrador tradicional">Se deriva entre quien vendió y quien instaló</td></tr>
+      <tr><td>Equipo de trabajo</td><td data-label="Con Nova Domus">Técnicos y programadores propios</td><td data-label="Integrador tradicional">Subcontratado</td></tr>
+      <tr><td>Garantía</td><td data-label="Con Nova Domus">12 meses sobre mano de obra y programación, más la del fabricante</td><td data-label="Integrador tradicional">Varía por proveedor, sin responsable común</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="sec section-light" id="inversion" style="border-top:0">
+  <p class="eyebrow">04 — Inversión</p>
+  <h2>Qué se contrata</h2>
+  <p class="lead">El sistema de música es la base. La programación por horario es opcional: tildala
+    para sumarla y el total, la forma de pago y el mensaje de confirmación se recalculan en vivo. Los
+    precios unitarios son netos, con la alícuota de IVA de cada producto; el IVA de los equipos se
+    discrimina en el total.</p>
+  <div class="stg-list">
+    <label class="stg-card on" data-s="A">
+      <input type="checkbox" checked disabled aria-label="Sistema de música, incluido">
+      <span class="txt"><span class="t">Sistema de música — base</span>
+        <span class="d" id="d-A"></span></span>
+      <span class="v" id="v-A"></span>
+    </label>
+    <label class="stg-card glow" data-s="B">
+      <input type="checkbox" onchange="pick()" aria-label="Sumar programación por horario">
+      <span class="txt"><span class="t">Opcional — Programación por horario</span>
+        <span class="d" id="d-B"></span></span>
+      <span class="v" id="v-B"></span>
+    </label>
+  </div>
+  <div class="bar" id="bar"></div>
+  <ul class="legend" id="legend"></ul>
+  <p class="hint">👆 Tocá cada bloque para ver el detalle ítem por ítem</p>
+  <div id="rubs"></div>
+  <div class="totals" id="tot"></div>
+</section>
+
+</div>
+
+<div class="wrap">
+
+<section class="sec" id="pago">
+  <p class="eyebrow">05 — Ejecución</p>
+  <h2>Forma de pago</h2>
+  <p class="lead">Los equipos antes de comprar, la programación en dos partes y la instalación contra
+    el avance real del trabajo.</p>
+  <div id="pay"></div>
+  <div class="chk">
+    <input type="checkbox" id="fa" onchange="render()">
+    <label for="fa">Necesito <b>Factura A</b> — suma IVA 21% sobre programación e instalación.
+      Los equipos ya llevan su IVA discriminado por ítem.</label>
+  </div>
+  <div class="totals" style="border-top-color:var(--gold)">
+    <div class="trow sub" id="pay-iva-row" style="display:none">
+      <span>IVA 21% sobre programación e instalación</span><span id="fa-val"></span></div>
+    <div class="trow big" style="color:var(--gold)"><span>Total</span>
+      <span id="gt"></span></div>
+  </div>
+</section>
+
+<section class="sec" id="supuestos">
+  <p class="eyebrow">06 — Condiciones particulares</p>
+  <h2>Lo que da por supuesto</h2>
+  <p class="lead">Esta propuesta surge de la planta de proyecto y del pedido del estudio. Estos puntos
+    se confirman con el estudio antes de comprar los equipos.</p>
+  <div class="pay">
+    <div class="stage"><span><b style="display:block">Nova Domus no cablea</b>
+      Instalamos los equipos y los programamos. Los calados, los cables de parlante, el punto de red,
+      el tomacorriente y la ventilación del mueble los deja la obra según nuestro plano.</span></div>
+    <div class="stage"><span><b style="display:block">El contenido es del estudio</b>
+      Qué se reproduce y con qué cuenta de música es decisión del estudio. El servicio de música
+      (por ejemplo, una cuenta de Spotify Premium) no está incluido.</span></div>
+  </div>
+  <ul class="asum">
+    <li><b>Cielorraso.</b> Es de placa y tiene al menos 9,7 cm libres por encima en cada ubicación
+      del plano, sin vigas ni conductos que obliguen a mover un parlante.</li>
+    <li><b>Mueble M01.</b> Es el mueble de guardado de la recepción donde va el amplificador; su
+      ubicación exacta se confirma con el estudio. Lleva tomacorriente, ventilación y punto de red.</li>
+    <li><b>Red y WiFi del estudio.</b> El amplificador se conecta por cable a la red del estudio, y el
+      celular que lo maneja tiene que estar en el WiFi del estudio.</li>
+    <li><b>Volumen máximo.</b> Lo dejamos limitado en la configuración del amplificador. El ajuste se
+      confirma en la prueba de banco antes de instalar.</li>
+    <li><b>Programación por horario (opcional).</b> Se arma y se prueba en banco con el amplificador
+      del proyecto antes de comprar el controlador.</li>
+  </ul>
+</section>
+
+</div>
+
+<div class="wrap">
+
+<section class="sec section-light" id="condiciones">
+  <p class="eyebrow">07 — Condiciones</p>
+  <h2>Condiciones generales</h2>
+  <p class="hint">👆 Tocá cada condición para leerla</p>
+  <div class="devs">
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Validez del presupuesto y tipo de cambio</span>
+      <span class="tap-badge dark">Tocá para abrir</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Validez de 15 días corridos desde la fecha de emisión (04/12/2026),
+        es decir hasta el 19/12/2026. Todos los precios están expresados en dólares estadounidenses.
+        La conversión a pesos se hace a la cotización oficial del Banco de la Nación Argentina, tipo
+        vendedor, del día del pago efectivo. El monto en pesos de esta propuesta es solo una
+        referencia, a U$D 1 = $ 1.645 (BNA oficial, 04/12/2026).</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Forma de pago y facturación</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Equipos 100% por anticipado, para asegurar precio y disponibilidad.
+        Programación y comisionado: 60% al iniciar la programación y 40% contra la entrega final
+        documentada. Instalación: se certifica por avance real del trabajo, con certificación
+        semanal; el monto indicado es de referencia, sin montos ni fechas fijos por etapa. Si se
+        necesita Factura A, se suma IVA 21% sobre programación e instalación; los equipos ya llevan
+        su IVA discriminado por ítem. Se aceptan transferencia bancaria y efectivo.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Alcance — obra eléctrica a cargo de la obra</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Esta propuesta no incluye obra eléctrica por parte de Nova Domus: los
+        calados, el cableado, el tomacorriente y el punto de red los ejecuta la obra según nuestra
+        indicación, por eso no aplica la base de cotización de boca completa (AAIE). Cualquier
+        trabajo eléctrico adicional que surja se cotiza aparte.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Visitas técnicas y logística</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>La obra está en la ciudad de Córdoba, por lo que no se cobran
+        viáticos. Si una visita no se puede completar porque los calados, los cables o el mueble no
+        están listos según la indicación, la nueva visita se coordina una vez que la obra los
+        complete.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Cancelación de dispositivos y excedentes</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Los dispositivos se compran contra pedido firme. Una vez emitida la
+        orden de compra no admiten cancelación ni devolución. Los excedentes de material quedan en
+        poder del cliente, ya que fueron facturados como parte del presupuesto.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Actualización, responsable de obra y certificación</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Vencida la validez, los valores se actualizan por variación del
+        Índice del Costo de la Construcción (ICC) de la Provincia de Córdoba y por la lista vigente
+        de cada fabricante. Nova Domus designa un responsable de obra único como interlocutor
+        durante toda la ejecución. Al finalizar se entrega la documentación: ubicación de cada
+        parlante, conexionado, configuración del amplificador y, si se contrató, del horario.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Garantía y post-venta</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Doce meses de garantía desde la entrega documentada, cubriendo mano
+        de obra y programación. Los equipos mantienen además la garantía de su fabricante. Durante
+        ese período, cualquier falla de lo instalado la resuelve Nova Domus sin costo de mano de
+        obra.</p></div></article>
+  </div>
+</section>
+
+</div>
+
+<div class="wrap">
+
+<section class="sec" id="respaldo">
+  <p class="eyebrow">Respaldo</p>
+  <h2>Con qué trabajamos</h2>
+  <p class="lead">Cada marca está elegida por un motivo concreto, no por catálogo.</p>
+  <p class="hint">👆 Tocá la marca para ver por qué la elegimos</p>
+  <div class="pills">
+    <span class="pill fixed">NOVA DOMUS</span>
+    <span class="pill fixed">CEDIA MEMBER</span>
+    <button class="pill" onclick="marca(0,this)">VSSL</button>
+    <button class="pill" onclick="marca(1,this)">HOME ASSISTANT</button>
+  </div>
+  <div class="ficha" id="f0"><h3>VSSL</h3><p>VSSL es una marca de audio multizona con streaming nativo (AirPlay, Google Cast, Spotify Connect) sin depender de una app propia. Nova Domus la ofrece como alternativa a Sonos para ambientes que necesitan amplificación integrada al rack en vez de parlantes activos independientes.</p>
+    <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/MhlJSAuW3y0" loading="lazy" title="VSSL" allowfullscreen></iframe></div></div>
+  <div class="ficha" id="f1"><h3>Home Assistant</h3><p>Nos especializamos en programar, integrar y escalar Home Assistant en obras complejas. Es un sistema de automatización de código abierto que corre local, en la vivienda, sin depender de la nube de un tercero — no ata al cliente a una sola marca.</p>
+    <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/p07oNkemrDk" loading="lazy" title="Home Assistant" allowfullscreen></iframe></div></div>
+  <div class="vbox">
+    <h3>Sin abonos de Nova Domus</h3>
+    <p>El sistema no tiene licencias ni abonos de Nova Domus. El único servicio recurrente posible es
+      la cuenta de música que elija el estudio.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="wrap">
+
+<section class="sec section-light" id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Antes de que preguntes</h2>
+  <p class="hint">👆 Tocá cada pregunta para ver la respuesta</p>
+  <div class="devs">
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">¿Hace falta un celular para que suene?</span>
+      <span class="tap-badge dark">Tocá para abrir</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Sí. La música se inicia desde la app de música de un celular conectado
+        al WiFi del estudio y se manda al amplificador; desde ahí mismo se detiene. Si se quiere que se
+        encienda y se apague solo, está el opcional de programación por horario.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">¿Qué música se escucha?</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>La que elija el estudio, desde su propia cuenta. El sistema reproduce
+        lo que se le mande; la elección del contenido no forma parte de nuestra intervención.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">¿Se escucha dentro de los despachos?</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>No hay ningún parlante dentro de los despachos, de la oficina, de la
+        cocina ni del baño. El sonido está pensado para las áreas comunes; con las puertas cerradas,
+        lo que llegue adentro depende de las puertas y los tabiques.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">¿Alguien puede subir el volumen de más?</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Desde la app se puede subir y bajar, pero solo hasta el máximo que
+        dejamos limitado en el amplificador.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">¿Y si se corta internet?</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>Lo que se reproduce desde un servicio de música por internet se corta
+        hasta que vuelva la conexión. Mientras tanto se puede reproducir por Bluetooth desde un
+        celular con música descargada.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">¿Quedo atado a Nova Domus?</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>No. Son equipos estándar de Episode, VSSL y Home Assistant,
+        configurados con las herramientas del fabricante. En la entrega dejamos documentada la
+        configuración, para que cualquier técnico idóneo pueda trabajar sobre el sistema.</p></div></article>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">¿Hay costos recurrentes?</span><span class="arr" aria-hidden="true">▾</span></button>
+      <div class="dev-body"><p>De Nova Domus, no: no cobramos licencia ni abono. El servicio de música
+        que use el estudio corre por su cuenta.</p></div></article>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <p class="eyebrow">Próximo paso</p>
+  <h2 style="margin-bottom:14px">Avancemos con el sonido</h2>
+  <p class="lead" style="margin:0 auto 8px">Con tu confirmación le pasamos al electricista de la obra
+    el plano y la lista de lo que tiene que dejar previsto.</p>
+  <p class="cav-val" id="cta-sel" style="margin:14px 0 0"></p>
+  <div class="chk" style="max-width:520px;margin:22px auto;text-align:left">
+    <input type="checkbox" id="ok" onchange="conf()">
+    <label for="ok">Leí la propuesta y quiero avanzar con lo seleccionado.</label>
+  </div>
+  <a class="btn" id="go" href="#" aria-disabled="true" rel="noopener">Avanzar por WhatsApp</a>
+  <p style="margin-top:24px;color:var(--grey);font-size:13px">Queda funcionando y documentado.</p>
+</section>
+
+</div>
+
+<footer><div class="wrap">
+  <b>PY-2026-062</b> · Estudio 8 — Música funcional para recepción y espera · Proyecto de Moraschi Arq &amp; Design<br>
+  Nova Domus — NDWD S.A.S. · Integración Tecnológica · Córdoba, Argentina<br>
+  Del cable a la app.
+</div></footer>
+<button id="badge" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">
+  <svg class="ring-svg" viewBox="0 0 56 56" aria-hidden="true">
+    <circle cx="28" cy="28" r="26" stroke="rgba(255,255,255,.12)"></circle>
+    <circle cx="28" cy="28" r="26" stroke="#C8A96E" id="ring" stroke-dasharray="163.4" stroke-dashoffset="163.4" stroke-linecap="round"></circle>
+  </svg>
+  <span class="mark"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ width="500.000000pt" height="500.000000pt" viewBox="0 0 500.000000 500.000000"
+ preserveAspectRatio="xMidYMid meet">
+<metadata>
+Created by potrace 1.16, written by Peter Selinger 2001-2019
+</metadata>
+<g transform="translate(0.000000,500.000000) scale(0.100000,-0.100000)"
+fill="#fdfbf0" stroke="none">
+<path d="M500 3789 l0 -515 174 -57 c96 -31 179 -57 185 -57 8 0 11 120 11
+388 l0 387 -185 185 -185 185 0 -516z M1190 3883 c0 -5 93 -102 208 -216 l207
+-207 238 0 c130 0 237 2 237 4 0 2 -40 98 -89 213 l-90 208 -355 3 c-196 1
+-356 -1 -356 -5z M2130 3876 c0 -8 35 -103 79 -213 l79 -198 275 -3 275 -2 47
+122 c26 68 63 161 81 207 19 47 34 89 34 93 0 4 -196 8 -435 8 -367 0 -435 -2
+-435 -14z M3211 3868 c-5 -13 -45 -108 -90 -213 l-80 -190 242 -3 242 -3 202
+208 c112 114 203 211 203 216 0 4 -160 7 -355 7 l-355 0 -9 -22z M3857 3522
+l-197 -197 0 -179 0 -178 28 7 c15 3 105 31 200 62 l172 55 0 314 c0 173 -1
+314 -3 314 -1 0 -91 -89 -200 -198z M1540 2876 l0 -215 78 -23 77 -24 3 160 3
+159 -73 76 c-40 42 -76 78 -80 79 -5 2 -8 -93 -8 -212z M500 2574 c0 -385 3
+-485 13 -482 6 3 90 31 185 62 l172 58 -2 370 -3 370 -170 54 c-93 30 -175 54
+-182 54 -10 0 -13 -102 -13 -486z M2076 2958 c69 -83 56 -78 182 -78 l114 0
+-6 25 c-3 13 -11 36 -16 50 l-10 25 -141 0 -142 0 19 -22z M2400 2976 c0 -2 9
+-25 20 -50 l19 -46 139 0 c153 0 153 0 170 63 l10 37 -179 0 c-98 0 -179 -2
+-179 -4z M2807 2945 c-30 -63 -28 -65 82 -65 55 0 106 3 115 6 8 3 31 26 51
+50 l36 44 -133 0 -134 0 -17 -35z M3087 2888 l-48 -43 3 -106 3 -106 48 14 47
+14 0 134 c0 74 -1 135 -3 135 -1 0 -24 -19 -50 -42z M3848 2817 l-188 -61 0
+-177 0 -177 28 -10 c53 -21 355 -122 363 -122 5 0 9 137 9 305 0 238 -3 305
+-12 304 -7 -1 -97 -29 -200 -62z M2090 2580 c0 -78 2 -91 19 -100 34 -18 39
+-12 46 61 7 68 6 72 -21 100 -15 16 -31 29 -36 29 -4 0 -8 -40 -8 -90z M2310
+2622 c0 -20 39 -42 73 -42 37 0 42 5 31 34 -4 12 -20 16 -55 16 -27 0 -49 -4
+-49 -8z M2440 2621 c0 -33 14 -41 71 -41 32 0 59 4 59 9 0 5 3 16 6 25 5 14
+-4 16 -65 16 -39 0 -71 -4 -71 -9z M2590 2611 c-15 -30 -14 -31 38 -31 38 1
+50 5 65 25 l18 25 -55 0 c-44 0 -57 -4 -66 -19z M2717 2582 c-11 -12 -17 -36
+-17 -64 0 -41 2 -46 20 -41 17 5 20 14 20 64 0 33 -2 59 -3 59 -2 0 -11 -8
+-20 -18z M3073 2588 l-33 -11 0 -102 0 -103 31 -11 c69 -24 69 -25 69 114 0
+138 2 135 -67 113z M1540 2360 c0 -229 -8 -214 95 -177 l60 22 0 159 0 160
+-60 18 c-103 31 -95 46 -95 -182z M2713 2453 c-19 -7 -17 -89 2 -97 12 -4 15
+5 15 49 0 30 -1 55 -2 54 -2 0 -9 -3 -15 -6z M2090 2360 c0 -72 2 -80 19 -80
+45 0 51 9 51 76 0 52 -3 65 -19 74 -45 24 -51 15 -51 -70z M2690 2290 c0 -27
+7 -51 21 -68 l20 -26 -3 64 c-2 52 -6 65 -20 68 -15 3 -18 -4 -18 -38z M3040
+2211 l0 -107 50 -49 50 -49 0 140 0 140 -50 16 -50 16 0 -107z M2113 2238
+c-21 -10 -23 -18 -23 -100 0 -48 4 -88 9 -88 5 0 20 15 35 34 22 29 26 45 26
+100 0 70 -4 75 -47 54z M3670 2102 c0 -49 -2 -129 -5 -178 l-6 -89 200 -205
+200 -205 1 321 0 321 -182 61 c-101 34 -189 62 -195 62 -10 0 -13 -24 -13 -88z
+M1613 2093 l-73 -25 0 -219 c0 -120 3 -219 8 -219 4 0 40 33 80 73 l72 72 0
+173 c0 94 -3 172 -7 171 -5 0 -41 -12 -80 -26z M2151 2048 c-17 -18 -31 -35
+-31 -38 0 -3 38 -4 86 -2 80 3 86 5 95 28 15 41 12 44 -55 44 -60 0 -67 -2
+-95 -32z M2340 2050 c-7 -17 -10 -33 -8 -36 3 -2 55 -3 115 -2 l109 3 -8 33
+-9 32 -93 0 -94 0 -12 -30z M2575 2063 c4 -10 9 -26 12 -35 4 -14 21 -17 94
+-20 49 -2 89 1 89 5 0 5 -13 22 -29 38 -27 27 -35 29 -101 29 -65 0 -71 -2
+-65 -17z M681 1942 l-174 -57 2 -488 c1 -269 5 -495 8 -504 4 -11 55 34 179
+158 l174 174 0 387 c0 214 -3 388 -7 387 -5 0 -86 -26 -182 -57z M1673 1654
+c-40 -42 -73 -80 -73 -85 0 -5 95 -9 215 -9 l216 0 34 76 c19 42 35 80 35 85
+0 5 -80 9 -177 9 l-178 0 -72 -76z M2186 1722 c-15 -25 -55 -146 -50 -153 8
+-13 574 -12 574 1 0 6 -14 44 -31 85 l-32 75 -228 0 c-125 0 -230 -4 -233 -8z
+M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
+-67 85 l-66 76 -184 0 -184 0 7 -22z M804 898 l-179 -183 519 -3 c286 -1 523
+1 526 5 8 10 150 346 150 356 0 4 -188 7 -418 7 l-419 0 -179 -182z M2021
+1058 c-5 -13 -41 -95 -80 -182 -39 -88 -69 -161 -68 -162 1 -2 313 -6 691 -10
+676 -7 689 -7 682 12 -40 108 -143 342 -155 352 -11 9 -134 12 -538 12 l-523
+0 -9 -22z M3300 1071 c0 -5 36 -89 79 -187 l80 -179 233 -2 c128 -2 360 1 516
+5 l282 7 -177 183 -178 182 -417 0 c-234 0 -418 -4 -418 -9z"/>
+</g>
+</svg></span>
+</button>
+<script>
+var PY='PY-2026-062', TC=1645, WA='5493518643455';
+var S={"A": {"neto": 2065, "iva": 434, "eq": 2499, "mo": 385, "prog": 289, "p60": 173, "p40": 116, "fa": 142, "tot": 3173, "name": "Sistema de música", "desc": "Ocho parlantes de techo en recepción y espera y un amplificador con streaming en el mueble de guardado.", "items": [{"n": "Parlante de techo Episode CORE 3 de 6\", par (ES-CORE-36-IC)", "q": 4, "u": 313, "iv": "21%", "t": 1252}, {"n": "Amplificador VSSL MA.1 con streaming, 2 canales (MA.1)", "q": 1, "u": 813, "iv": "21%", "t": 813}], "cards": [{"n": "Parlante de techo Episode CORE 3", "q": 8, "qt": "8 unidades · 4 pares", "foto": "https://vvwnyszcfindtuvojqgs.supabase.co/storage/v1/object/public/productos/episode/es-core-36-ic.jpg", "desc": "Embutido en el cielorraso, con rejilla sin marco que queda al ras. Woofer de 6,5\" y tweeter de seda orientable, que se puede apuntar hacia la puerta que tiene enfrente. Cubre 110°. Lleva un calado de ø 20,8 cm."}, {"n": "Amplificador VSSL MA.1", "q": 1, "foto": "https://vvwnyszcfindtuvojqgs.supabase.co/storage/v1/object/public/productos/vssl/ma-1.png", "desc": "Va dentro del mueble de guardado de la recepción, conectado por cable a la red del estudio. Recibe la música desde el celular por Spotify Connect, AirPlay o Google Cast, también por Bluetooth, y alimenta los ocho parlantes por sus dos canales. Queda con el volumen máximo limitado."}]}, "B": {"neto": 183, "iva": 39, "eq": 222, "mo": 67, "prog": 29, "p60": 17, "p40": 12, "fa": 21, "tot": 318, "name": "Programación por horario", "desc": "Controlador Home Assistant que enciende y apaga la música según el horario del estudio. Se prueba en banco antes de comprarlo.", "items": [{"n": "Controlador Home Assistant Lite, Ethernet (HOMIQ-HA-LITE)", "q": 1, "u": 183, "iv": "21%", "t": 183}], "cards": [{"n": "Controlador Home Assistant", "q": 1, "foto": "https://vvwnyszcfindtuvojqgs.supabase.co/storage/v1/object/public/productos/home-assistant/HOMIQ-HA-LITE.webp", "desc": "Va en el mismo mueble, conectado por cable a la red del estudio. A la hora de apertura le pide al amplificador que reproduzca la fuente que elija el estudio y le fija el volumen; a la hora de cierre lo apaga. Los horarios se pueden cambiar después de la entrega."}]}};
+//CALC-START
+// Pure: sums the already-resolved block values (whole USD) of the selected blocks. No pricing logic here.
+function calc(sel,fa){
+  var r={eq:0,iva:0,neto:0,mo:0,prog:0,tot:0,fa:0,lines:[]};
+  sel.forEach(function(k){
+    var s=S[k];
+    r.eq+=s.eq; r.iva+=s.iva; r.neto+=s.neto; r.mo+=s.mo; r.prog+=s.prog; r.tot+=s.tot; r.fa+=s.fa;
+    r.lines.push({k:k,rows:[
+      ['Equipos — 100%','Por anticipado. Asegura el precio y la disponibilidad de los equipos.',s.eq,''],
+      ['Programación — 60% al inicio','Al arrancar la programación.',s.p60,''],
+      ['Programación — 40% a la entrega','Comisionado: contra la prueba con el estudio funcionando y la entrega documentada.',s.p40,''],
+      ['Instalación por punto','Se certifica por avance real del trabajo, con certificación semanal.',s.mo,'Monto de referencia — se certifica por avance']
+    ]});
+  });
+  r.faIva=fa?r.fa:0;
+  r.grand=r.tot+r.faIva;
+  return r;
+}
+//CALC-END
+function grp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function fmt(v){return 'U$D '+grp(Math.round(v));}
+function ars(v){return '$ '+grp(Math.round(v*TC));}
+function T(id,t){var e=document.getElementById(id); if(e) e.textContent=t;}
+var KEYS=['A','B'];
+var TAG={A:'Base',B:'Opcional'};
+function sel(){
+  return [].slice.call(document.querySelectorAll('.stg-card[data-s]')).filter(function(c){
+    return c.querySelector('input').checked;}).map(function(c){return c.dataset.s;});
+}
+function tog(b){
+  var a=b.parentElement, p=b.nextElementSibling, open=a.classList.toggle('open');
+  p.style.maxHeight = open ? p.scrollHeight+'px' : '0px';
+  b.setAttribute('aria-expanded', open?'true':'false');
+  var t=b.querySelector('.tap-badge'); if(t) t.classList.add('gone');
+}
+function refit(){
+  document.querySelectorAll('.open').forEach(function(a){
+    var p=a.querySelector('.dev-body,.rub-body'); if(p) p.style.maxHeight=p.scrollHeight+'px';
+  });
+}
+window.addEventListener('resize',refit);
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function pick(){
+  document.querySelectorAll('.stg-card[data-s]').forEach(function(c){
+    c.classList.toggle('on',c.querySelector('input').checked);
+    c.classList.remove('glow');
+  });
+  render();
+}
+function renderDeviceGrid(k){
+  var el=document.getElementById('grid-'+k); if(!el) return;
+  el.innerHTML=S[k].cards.map(function(d,i){
+    var foto=d.foto?'<img class="dc-photo" src="'+esc(d.foto)+'" alt="'+esc(d.n)+'" loading="lazy" onload="refit()" onerror="imgErr(this)">'
+                   :'<div class="dc-photo-pend">Foto<br>pendiente</div>';
+    return '<article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">'
+      +'<span class="dev-title">'+esc(d.n)+'<span class="dc-qty">'+(d.qt?esc(d.qt):d.q+(d.q===1?' unidad':' unidades'))+'</span></span>'
+      +(i===0&&k==='A'?'<span class="tap-badge">Tocá para abrir</span>':'')
+      +'<span class="arr" aria-hidden="true">▾</span></button>'
+      +'<div class="dev-body"><div class="dev-body-flex">'+foto+'<p class="dc-desc">'+esc(d.desc)+'</p></div></div></article>';
+  }).join('');
+}
+function renderRubs(){
+  // built once; the optional block is dimmed when not selected, so the client keeps seeing what it costs
+  document.getElementById('rubs').innerHTML=KEYS.map(function(k,i){
+    var s=S[k];
+    var rows=s.items.map(function(it){
+      return '<tr><td>'+esc(it.n)+'</td><td class="num">'+it.q+'</td><td class="num">'+fmt(it.u)
+        +'<span class="iva"> + IVA '+it.iv+'</span></td><td class="num">'+fmt(it.t)+'</td></tr>';
+    }).join('');
+    return '<article class="rub" id="rub-'+k+'">'
+      +'<button class="rub-head" onclick="tog(this)" aria-expanded="false">'
+      +'<span class="rub-name"><span class="rub-tag">'+TAG[k]+'</span>'+esc(s.name)+'</span>'
+      +(i===0?'<span class="tap-badge dark">Tocá para abrir</span>':'')
+      +'<span class="rub-val">'+fmt(s.tot)+'</span><span class="arr" aria-hidden="true">▾</span></button>'
+      +'<div class="rub-body"><div class="tw"><table><thead><tr><th>Ítem</th><th class="num">Cant.</th>'
+      +'<th class="num">Precio unitario</th><th class="num">Subtotal</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      +'<div class="stg-sub"><span>Equipos (neto) <b>'+fmt(s.neto)+'</b></span><span>IVA equipos <b>'+fmt(s.iva)+'</b></span>'
+      +'<span>Equipos (con IVA) <b>'+fmt(s.eq)+'</b></span><span>Mano de obra <b>'+fmt(s.mo)+'</b></span>'
+      +'<span>Programación <b>'+fmt(s.prog)+'</b></span><span>Total <b>'+fmt(s.tot)+'</b></span></div>'
+      +'</div></article>';
+  }).join('');
+  KEYS.forEach(function(k){T('d-'+k,S[k].desc); T('v-'+k,(k==='B'?'+ ':'')+fmt(S[k].tot)); T('r-'+k,fmt(S[k].tot));});
+}
+function render(){
+  var ks=sel(), fa=document.getElementById('fa').checked, r=calc(ks,fa);
+  var has=function(k){return ks.indexOf(k)>=0;};
+  KEYS.forEach(function(k){document.getElementById('rub-'+k).classList.toggle('off',!has(k));});
+  document.getElementById('bar').innerHTML=ks.map(function(k){
+    return '<span class="seg s'+k+'" style="flex:'+S[k].tot+'" title="'+esc(S[k].name)+': '+fmt(S[k].tot)+'"></span>';}).join('');
+  document.getElementById('legend').innerHTML=ks.map(function(k){
+    return '<li><i class="d'+k+'"></i>'+esc(S[k].name)+' <b>'+fmt(S[k].tot)+'</b></li>';}).join('');
+  document.getElementById('tot').innerHTML=
+     '<div class="trow"><span>Subtotal equipos (neto)</span><b>'+fmt(r.neto)+'</b></div>'
+    +'<div class="trow sub"><span>IVA equipos (según la alícuota de cada ítem)</span><span>'+fmt(r.iva)+'</span></div>'
+    +'<div class="trow"><span>Subtotal equipos (con IVA)</span><b>'+fmt(r.eq)+'</b></div>'
+    +'<div class="trow"><span>Mano de obra especializada por punto</span><b>'+fmt(r.mo)+'</b></div>'
+    +'<div class="trow"><span>Programación y comisionado</span><b>'+fmt(r.prog)+'</b></div>'
+    +'<div class="trow big"><span>Total</span><span>'+fmt(r.tot)+'</span></div>'
+    +'<div class="trow sub"><span>Referencia en pesos (TC BNA oficial 1.645, 04/12/2026)</span><span>'+ars(r.tot)+'</span></div>';
+  document.getElementById('pay').innerHTML=r.lines.map(function(g){
+    return '<div class="pay-group"><h3>'+TAG[g.k]+' — '+esc(S[g.k].name)+'</h3><div class="pay">'
+      +g.rows.map(function(s){
+        return '<div class="stage"><span><b style="display:block">'+s[0]+'</b>'+s[1]
+          +(s[3]?'<em class="ref">'+s[3]+'</em>':'')+'</span><b>'+fmt(s[2])+'</b></div>';
+      }).join('')+'</div></div>';
+  }).join('');
+  document.getElementById('pay-iva-row').style.display=fa?'flex':'none';
+  T('fa-val',fmt(r.faIva));
+  T('gt',fmt(r.grand));
+  var txt='el sistema de música'+(has('B')?' con la programación por horario':'')+' · '+fmt(r.grand)+(fa?' con Factura A':'');
+  T('cta-sel',txt.charAt(0).toUpperCase()+txt.slice(1));
+  var go=document.getElementById('go');
+  var msg='Hola Nova Domus, revisé la propuesta '+PY+' de Estudio 8 (música funcional para recepción y espera) y quiero avanzar con '+txt+'.';
+  go.setAttribute('href','https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
+  go.setAttribute('aria-disabled',document.getElementById('ok').checked?'false':'true');
+}
+function conf(){ render(); }
+function marca(i,btn){
+  var f=document.getElementById('f'+i), on=f.classList.contains('on');
+  document.querySelectorAll('.ficha').forEach(function(x){x.classList.remove('on');});
+  btn.parentElement.querySelectorAll('.pill:not(.fixed)').forEach(function(x){x.classList.remove('on');});
+  if(!on){f.classList.add('on'); btn.classList.add('on');}
+}
+var RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting||e.target.dataset.done) return;
+    e.target.dataset.done=1;
+    var n=+e.target.dataset.n;
+    if(RED||n===0){e.target.textContent=n; return;}
+    var c=0, st=Math.max(1,Math.round(n/28));
+    var t=setInterval(function(){c+=st; if(c>=n){c=n; clearInterval(t);} e.target.textContent=c;},60);
+  });
+},{threshold:.5});
+document.querySelectorAll('.figure[data-n]').forEach(function(x){io.observe(x);});
+var ring=document.getElementById('ring'), L=163.4;
+var links=[].slice.call(document.querySelectorAll('nav a'));
+function onScroll(){
+  var h=document.documentElement, p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);
+  ring.setAttribute('stroke-dashoffset',(L*(1-Math.min(1,Math.max(0,p)))).toFixed(1));
+  var cur=null;
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href')); if(s&&s.getBoundingClientRect().top<=120) cur=a;});
+  links.forEach(function(a){a.classList.toggle('on',a===cur);});
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+renderDeviceGrid('A'); renderDeviceGrid('B'); renderRubs(); render();
+</script>
+<script>
+(function(){
+  try{
+    var codigo = document.querySelector('meta[name="py-codigo"]')?.content || 'SIN-CODIGO';
+    var payload = JSON.stringify({
+      propuesta_codigo: codigo,
+      url_path: location.pathname,
+      referrer: document.referrer || null,
+      user_agent: navigator.userAgent
+    });
+    fetch('https://vvwnyszcfindtuvojqgs.supabase.co/rest/v1/propuesta_vistas', {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': 'sb_publishable_zLCL1igTj-30B0THXMQqvQ_qXwgJBEP',
+        'Authorization': 'Bearer sb_publishable_zLCL1igTj-30B0THXMQqvQ_qXwgJBEP'
+      },
+      body: payload
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body></html>
