@@ -1,0 +1,138 @@
+/* pendientes/pendientes.css — rows and widgets of the "Pendientes" list (see pendientes.js).
+   Self-contained tokens (.ndp) so it looks the same inside obras/, plano-instalacion/ and the
+   portal home, whose own variables have different names. */
+
+.ndp, .ndp-item {
+  --ndp-bg: #0B132B;
+  --ndp-surface: #131b3d;
+  --ndp-surface2: #141E61;
+  --ndp-border: #2a3468;
+  --ndp-text: #FDFBF0;
+  --ndp-muted: #9a9cb8;
+  --ndp-hint: #5a6482;
+  --ndp-accent: #C8A96E;
+  --ndp-red: #ff6b5b;
+  --ndp-amber: #f5b041;
+  --ndp-green: #2ecc71;
+}
+.ndp { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ndp-text); }
+
+/* ── List & row ── */
+.ndp-list { list-style: none; margin: 0; padding: 0; }
+.ndp-item {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px;
+  padding: 10px 2px 10px 8px;
+  border-bottom: 1px solid var(--ndp-border);
+  position: relative;
+}
+.ndp-item:last-child { border-bottom: none; }
+.ndp-item.is-overdue::before {
+  content: ''; position: absolute; left: 0; top: 10px; bottom: 10px;
+  width: 2px; border-radius: 2px; background: var(--ndp-red);
+}
+.ndp-item.is-soon::before {
+  content: ''; position: absolute; left: 0; top: 10px; bottom: 10px;
+  width: 2px; border-radius: 2px; background: var(--ndp-amber);
+}
+
+.ndp-check { position: relative; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 0; cursor: pointer; }
+.ndp-check input {
+  position: absolute; inset: 0; width: 22px; height: 22px; margin: 0;
+  opacity: 0; cursor: pointer; z-index: 1;
+}
+.ndp-check span {
+  display: block; width: 20px; height: 20px; margin: 1px;
+  border: 1.5px solid var(--ndp-muted); border-radius: 50%;
+  transition: background .2s, border-color .2s, transform .2s;
+  position: relative;
+}
+.ndp-check span::after {
+  content: ''; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 10px;
+  border: solid var(--ndp-bg); border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0); transition: transform .2s;
+}
+.ndp-check:hover span { border-color: var(--ndp-accent); }
+.ndp-check input:checked + span { background: var(--ndp-accent); border-color: var(--ndp-accent); }
+.ndp-check input:checked + span::after { transform: rotate(45deg) scale(1); }
+.ndp-check input:focus-visible + span { outline: 2px solid var(--ndp-accent); outline-offset: 2px; }
+.ndp-check input:disabled { cursor: default; }
+
+.ndp-main { flex: 1 1 0; min-width: 0; }
+.ndp-text { font-size: 14px; line-height: 1.45; color: var(--ndp-text); word-break: break-word; border-radius: 4px; }
+.ndp-text > span {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat; background-position: 0 58%; background-size: 0 1.5px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .35s ease, color .35s ease;
+}
+.ndp-text[data-act="edit-text"] { cursor: text; }
+.ndp-text[data-act="edit-text"]:hover > span { text-decoration: underline dotted var(--ndp-hint); text-underline-offset: 3px; }
+.ndp-text[data-act="edit-text"]:focus-visible { outline: 2px solid var(--ndp-accent); outline-offset: 2px; }
+
+.is-done .ndp-text > span, .is-checking .ndp-text > span { background-size: 100% 1.5px; color: var(--ndp-muted); }
+.is-unchecking .ndp-text > span { background-size: 0 1.5px; color: var(--ndp-text); }
+.is-checking { animation: ndp-out .22s ease .32s forwards; }
+@keyframes ndp-out { to { opacity: 0; transform: translateX(6px); } }
+.is-checking .ndp-check span { transform: scale(1.12); }
+@media (prefers-reduced-motion: reduce) {
+  .ndp-text > span, .ndp-check span, .ndp-check span::after { transition: none; }
+  .is-checking { animation: none; }
+}
+
+.ndp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 5px; font-size: 11.5px; color: var(--ndp-muted); }
+.ndp-chip {
+  display: inline-flex; align-items: center;
+  padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--ndp-border); background: rgba(255,255,255,.03);
+  font-size: 11px; line-height: 1.6; color: var(--ndp-muted);
+  text-decoration: none; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.ndp-t-COMPRA { color: #8fb8ff; border-color: rgba(143,184,255,.35); }
+.ndp-t-VISITA { color: #6fd3b5; border-color: rgba(111,211,181,.35); }
+.ndp-t-ADMINISTRATIVO { color: #b9a3f0; border-color: rgba(185,163,240,.35); }
+.ndp-t-COBRO { color: #7dd87d; border-color: rgba(125,216,125,.35); }
+.ndp-chip-obra { color: var(--ndp-accent); border-color: rgba(200,169,110,.38); }
+a.ndp-chip-obra:hover { color: var(--ndp-text); border-color: var(--ndp-accent); background: rgba(200,169,110,.1); }
+.ndp-resp::before { content: '👤 '; font-size: 10px; }
+.ndp-due { white-space: nowrap; }
+.ndp-due::before { content: '⏱ '; font-size: 10px; }
+.ndp-due.ndp-overdue { color: var(--ndp-red); font-weight: 600; }
+.ndp-due.ndp-soon { color: var(--ndp-amber); font-weight: 600; }
+.ndp-hecho { color: var(--ndp-hint); }
+
+.ndp-more {
+  flex: 0 0 auto; align-self: flex-start;
+  background: none; border: 1px solid transparent; border-radius: 6px;
+  color: var(--ndp-muted); font-size: 16px; line-height: 1; padding: 3px 8px; cursor: pointer;
+  font-family: inherit;
+}
+.ndp-more:hover, .ndp-more[aria-expanded="true"] { color: var(--ndp-text); border-color: var(--ndp-border); background: var(--ndp-surface2); }
+.ndp-more:focus-visible { outline: 2px solid var(--ndp-accent); outline-offset: 1px; }
+
+.ndp-empty { list-style: none; color: var(--ndp-muted); font-size: 13px; padding: 10px 0; line-height: 1.5; }
+.ndp-more-count { padding: 8px 0 0; font-size: 12px; }
+
+/* ── Inputs ── */
+.ndp-input {
+  width: 100%; min-width: 0;
+  background: var(--ndp-bg); color: var(--ndp-text);
+  border: 1px solid var(--ndp-border); border-radius: 8px;
+  padding: 9px 11px; font: inherit; font-size: 14px;
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.ndp-input::placeholder { color: var(--ndp-hint); }
+.ndp-input:focus { border-color: var(--ndp-accent); box-shadow: 0 0 0 3px rgba(200,169,110,.14); }
+.ndp-input:disabled { opacity: .6; }
+
+/* ── Block (obra card) ── */
+.ndp-block {
+  background: var(--ndp-surface); border: 1px solid var(--ndp-border);
+  border-radius: 10px; padding: 12px 14px; margin: 0 0 14px;
+}
+.ndp-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.ndp-block-title { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ndp-muted); }
+.ndp-count { font-size: 11px; color: var(--ndp-muted); white-space: nowrap; }
+.ndp-add { margin-top: 8px; }
+.ndp-msg { margin-top: 8px; font-size: 12px; color: var(--ndp-red); }
+.ndp-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--ndp-accent); text-decoration: none; }
+.ndp-link:hover { text-decoration: underline; }

@@ -6,6 +6,7 @@
 <title>Nova Domus — Plano de Instalación e Integración</title>
 <link rel="icon" type="image/svg+xml" href="../assets/logo/nova-domus-isologo-monocromo-navy.svg" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="../pendientes/pendientes.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Michroma&display=swap');
 
@@ -347,6 +348,7 @@ body {
 </div>
 
 <script src="../auth-bridge.js"></script>
+<script src="../pendientes/pendientes.js"></script>
 <script>
 // ── AUTH ──────────────────────────────────────────────────────
 const AUTH_URL      = 'https://vvwnyszcfindtuvojqgs.supabase.co';
@@ -378,6 +380,7 @@ let planosPorProyecto = {}; // { proyecto_id: [ {id, codigo, titulo, version, vi
 let avancePorProyecto = {}; // { proyecto_id: { relevadas, total } } — lazy, se carga al abrir la tarjeta
 let revisionesPorObra = {}; // { codigo_obra: revisiones abiertas }
 let openId = null;        // proyecto_id actualmente expandido
+let currentUser = null;   // { id, name, role } — bloque Pendientes de la tarjeta
 let filtro = '';
 
 // ── INIT ──────────────────────────────────────────────────────
@@ -400,6 +403,10 @@ async function init() {
   // Cuenta de cuadrilla (rol tecnico): no lee proyectos ni planos directo (montos, cliente).
   // Ve solo el plano vigente vía planos_tecnico_listado / planos_tecnico_contenido.
   isTecnico = profile.role === 'tecnico';
+  currentUser = { id: session.user.id, name: profile.full_name, role: profile.role };
+  // Deep link desde un chip de obra del módulo Pendientes: ?proyecto=<id> abre esa tarjeta.
+  const deepPy = Number(new URLSearchParams(location.search).get('proyecto'));
+  if (deepPy) openId = deepPy;
   if (isTecnico) {
     // Su "inicio" es Revisiones de obra, no el portal.
     const back = document.querySelector('.portal-back');
@@ -415,6 +422,11 @@ async function init() {
   document.getElementById('app-content').style.display = 'block';
 
   await cargarTodo();
+  if (openId !== null) {
+    const card = document.getElementById(`body-${openId}`);
+    if (card) card.parentElement.scrollIntoView({ block: 'start' });
+    if (!isTecnico && !avancePorProyecto[openId]) cargarAvance(openId);
+  }
 }
 
 // ── CARGA DE DATOS ────────────────────────────────────────────
@@ -538,6 +550,20 @@ function render() {
         </div>
       </div>`;
   }).join('');
+
+  mountPendientesProyecto();
+}
+
+// Bloque "Pendientes" del proyecto abierto (pendientes/pendientes.js). Solo para roles con
+// acceso a la tabla: la cuadrilla y programación no lo ven (la RLS les daría 0 filas).
+function mountPendientesProyecto() {
+  const open = openId !== null && proyectos.find(p => p.id === openId);
+  const slot = open && document.getElementById(`ndp-py-${open.id}`);
+  if (!slot || !window.NDPendientes || !currentUser) return;
+  NDPendientes.mountObra(slot, {
+    sb: authClient, role: currentUser.role, userId: currentUser.id, userName: currentUser.name, base: '../',
+    proyectoId: open.id, codigoObra: open.obra_codigo_vinculado || null,
+  });
 }
 
 function toggleProyecto(id) {
@@ -597,6 +623,7 @@ function renderBody(p, versiones) {
     : `<div class="section-title">Relevamiento</div><div class="empty-hint">Cargando…</div>`;
 
   return `
+    <div id="ndp-py-${p.id}" hidden></div>
     <div class="section-title" style="margin-top:0;padding-top:0;border-top:none">${isTecnico ? 'Plano vigente' : 'Historial de versiones'}</div>
     ${historial}
     ${uploadSection}

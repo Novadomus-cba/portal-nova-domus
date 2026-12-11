@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Domus — Pendientes</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo/nova-domus-isologo-monocromo-navy.svg" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="pendientes.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Michroma&display=swap');
+
+:root {
+  --bg:         #0B132B;
+  --surface:    #131b3d;
+  --surface2:   #141E61;
+  --border:     #2a3468;
+  --text:       #FDFBF0;
+  --muted:      #9a9cb8;
+  --hint:       #5a6482;
+  --accent:     #C8A96E;
+  --accent-dim: #7a6340;
+  --error:      #e74c3c;
+  --success:    #2ecc71;
+  --radius:     10px;
+  --radius-sm:  6px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg); color: var(--text);
+  font-size: 15px; min-height: 100vh;
+}
+
+/* ── LOADING ── */
+#app-loading {
+  position: fixed; inset: 0; background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999; font-size: 13px; color: var(--muted); letter-spacing: .02em;
+}
+
+/* ── PORTAL HEADER ── */
+#app-header { position: sticky; top: 0; z-index: 100; }
+.portal-bar {
+  background: var(--bg); height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; border-bottom: 1px solid var(--border);
+}
+.portal-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.portal-back { display: flex; align-items: center; gap: 7px; text-decoration: none; color: var(--muted); font-size: 13px; transition: color .15s; }
+.portal-back:hover { color: var(--text); }
+.portal-back-icon { height: 28px; width: auto; flex-shrink: 0; }
+.portal-divider { width: 1px; height: 14px; background: var(--border); }
+.portal-module { font-size: 14px; font-weight: 600; color: var(--text); }
+.portal-bar-right { display: flex; align-items: center; gap: 12px; }
+#portal-username { font-size: 12px; color: var(--muted); }
+@media (max-width: 480px) { #portal-username { display: none; } }
+.portal-logout {
+  background: none; border: 1px solid var(--border); color: var(--muted);
+  padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+  transition: color .15s, border-color .15s; font-family: inherit;
+}
+.portal-logout:hover { color: var(--text); border-color: var(--muted); }
+
+#app-header, #app-content { animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; } }
+
+.page { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; }
+
+/* ── QUICK ADD ── */
+.qa {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.qa .qa-text { flex: 1 1 220px; font-size: 15px; padding: 10px 12px; }
+.qa select, .qa input[type=date], .filters select, .ndp-edit select, .ndp-edit input[type=date] {
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 10px; font: inherit; font-size: 13px; min-width: 0;
+  outline: none; transition: border-color .15s;
+}
+.qa select:focus, .qa input[type=date]:focus, .filters select:focus,
+.ndp-edit select:focus, .ndp-edit input[type=date]:focus { border-color: var(--accent); }
+select option, select optgroup { background: var(--surface2); color: var(--text); }
+.qa select { flex: 0 1 120px; }
+.qa #qaObra { flex: 0 1 170px; }
+.qa #qaResp { flex: 0 1 150px; }
+.qa input[type=date] { flex: 0 1 135px; }
+.qa-btn {
+  flex: 0 0 auto; padding: 9px 16px; border-radius: 8px;
+  background: var(--accent); color: var(--bg); border: none;
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: opacity .15s;
+}
+.qa-btn:hover { opacity: .9; }
+.qa-btn:disabled { opacity: .5; cursor: default; }
+.qa-hint { flex-basis: 100%; font-size: 11px; color: var(--hint); }
+@media (max-width: 640px) {
+  .qa select, .qa #qaObra, .qa #qaResp, .qa input[type=date] { flex: 1 1 calc(50% - 4px); }
+  .qa-btn { flex: 1 1 100%; }
+}
+
+/* ── FILTERS ── */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 6px; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+.seg button {
+  background: none; border: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500;
+  padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all .15s;
+}
+.seg button.active { background: var(--surface2); color: var(--accent); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.filters select { flex: 0 1 170px; padding: 7px 9px; }
+.filters select:disabled { opacity: .45; }
+.tgl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; padding: 4px 2px; }
+.tgl input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+.filters .spacer { flex: 1; }
+.btn-ghost {
+  background: none; border: 1px solid var(--border); color: var(--muted);
+  padding: 6px 12px; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+.btn-danger {
+  background: rgba(231,76,60,.1); border: 1px solid rgba(231,76,60,.35); color: #ff8a7d;
+  padding: 6px 12px; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.btn-danger:hover { border-color: var(--error); }
+@media (max-width: 640px) {
+  .filters select { flex: 1 1 calc(50% - 4px); }
+  .seg { flex: 1 1 100%; }
+  .seg button { flex: 1; }
+}
+
+.summary { font-size: 12px; color: var(--muted); margin: 10px 0 8px; min-height: 16px; }
+.summary b { color: var(--text); font-weight: 600; }
+.summary .s-red { color: var(--ndp-red, #ff6b5b); font-weight: 600; }
+.summary .s-amber { color: var(--ndp-amber, #f5b041); font-weight: 600; }
+
+/* ── LIST ── */
+.list-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2px 14px; }
+.grp + .grp { margin-top: 14px; }
+.grp-title {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--muted); margin: 0 0 6px; padding: 0 2px;
+}
+.grp-title a { color: var(--accent); text-decoration: none; }
+.grp-title a:hover { text-decoration: underline; }
+.grp-n { font-weight: 500; color: var(--hint); letter-spacing: 0; }
+.empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.empty small { display: block; color: var(--hint); font-size: 12px; }
+.done-sec { margin-top: 24px; }
+.done-sec .list-card { opacity: .92; }
+
+/* inline text edit */
+.ndp-text-input { padding: 6px 9px; font-size: 14px; }
+
+/* expanded row editor */
+.ndp-edit {
+  flex-basis: 100%; margin: 4px 0 2px 32px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px;
+  padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+}
+.ndp-edit label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); min-width: 0; }
+.ndp-edit-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ndp-edit-info { font-size: 11px; color: var(--hint); flex: 1; }
+@media (max-width: 720px) { .ndp-edit { grid-template-columns: 1fr 1fr; margin-left: 0; } }
+@media (max-width: 420px) { .ndp-edit { grid-template-columns: 1fr; } }
+
+.loader { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 40px; color: var(--muted); font-size: 14px; }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 1.5rem; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  padding: 10px 18px; border-radius: 20px; font-size: 14px; font-weight: 500;
+  opacity: 0; transition: all .25s; pointer-events: none; z-index: 400;
+  max-width: calc(100% - 32px); text-align: center;
+}
+.toast.success { background: var(--success); color: var(--bg); border-color: var(--success); }
+.toast.error   { background: var(--error); color: #fff; border-color: var(--error); }
+.toast.show    { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── SESSION MODAL (auth-bridge.js) ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 500; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: calc(100% - 32px); max-width: 420px; padding: 20px; }
+.modal-close-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.modal-title { font-size: 17px; font-weight: 700; }
+.modal-close-btn { background: none; border: none; font-size: 22px; color: var(--hint); cursor: pointer; padding: 0; }
+.modal-msg { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+.modal-btn-primary { width: 100%; padding: 10px 14px; border-radius: var(--radius-sm); border: none; background: var(--surface2); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div id="app-loading">Verificando acceso…</div>
+
+<div id="app-header" style="display:none">
+  <div class="portal-bar">
+    <div class="portal-bar-left">
+      <a href="../index.html" class="portal-back">
+        <img src="../assets/logo/nova-domus-isologo-color-transparente.svg" alt="Nova Domus" class="portal-back-icon" />
+        Portal
+      </a>
+      <div class="portal-divider"></div>
+      <span class="portal-module">Pendientes</span>
+    </div>
+    <div class="portal-bar-right">
+      <span id="portal-username"></span>
+      <button class="portal-logout" onclick="handleLogout()">Salir</button>
+    </div>
+  </div>
+</div>
+
+<div id="app-content" style="display:none">
+  <div class="page">
+
+    <form class="qa" id="qa" autocomplete="off">
+      <input id="qaText" class="ndp-input qa-text" maxlength="500" placeholder="Nuevo pendiente… (Enter)" enterkeyhint="done" aria-label="Nuevo pendiente">
+      <select id="qaTipo" title="Tipo" aria-label="Tipo"></select>
+      <select id="qaObra" title="Obra / PY" aria-label="Obra o PY"></select>
+      <select id="qaResp" title="Responsable" aria-label="Responsable"></select>
+      <input type="date" id="qaVence" title="Vence" aria-label="Vence el">
+      <button type="submit" class="qa-btn" id="qaBtn">Agregar</button>
+    </form>
+
+    <div class="filters" id="filters">
+      <div class="seg" role="group" aria-label="Alcance">
+        <button type="button" data-scope="mine">Mis pendientes</button>
+        <button type="button" data-scope="all">Todos</button>
+      </div>
+      <select id="fTipo" aria-label="Filtrar por tipo"></select>
+      <select id="fObra" aria-label="Filtrar por obra"></select>
+      <select id="fResp" aria-label="Filtrar por responsable"></select>
+      <label class="tgl"><input type="checkbox" id="fGroup"> Agrupar por obra</label>
+      <label class="tgl"><input type="checkbox" id="fDone"> Mostrar hechos</label>
+      <span class="spacer"></span>
+      <button type="button" class="btn-ghost" id="btnReload" title="Volver a leer la lista">↻ Actualizar</button>
+    </div>
+
+    <div class="summary" id="summary"></div>
+    <div id="list"><div class="loader"><div class="spinner"></div>Cargando pendientes…</div></div>
+    <div id="doneWrap"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-overlay" id="modal-sesion">
+  <div class="modal">
+    <div class="modal-close-row">
+      <div class="modal-title">Sesión expirada</div>
+      <button class="modal-close-btn" onclick="cerrarModalSesion()">×</button>
+    </div>
+    <div id="modal-sesion-msg" class="modal-msg"></div>
+    <button class="modal-btn-primary" onclick="irAReingresar()">🔐 Reingresar</button>
+  </div>
+</div>
+
+<script src="../auth-bridge.js"></script>
+<script src="pendientes.js"></script>
+<script>
+// ── AUTH ──────────────────────────────────────────────────────
+const AUTH_URL      = 'https://vvwnyszcfindtuvojqgs.supabase.co';
+const AUTH_KEY      = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ2d255c3pjZmluZHR1dm9qcWdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NzQ0OTYsImV4cCI6MjA5NzA1MDQ5Nn0.m88xRQjifgPayIBY8Y98fP4jQ1AzyrBJidZDyTamWxE';
+const ALLOWED_ROLES = ['admin', 'supervisor', 'comercial'];
+
+const authClient = supabase.createClient(AUTH_URL, AUTH_KEY);
+const NDP = window.NDPendientes;
+const esc = NDP.esc;
+
+async function handleLogout() {
+  await authClient.auth.signOut();
+  window.location.href = '../login.html';
+}
+
+// ── STATE ─────────────────────────────────────────────────────
+const FILTERS_KEY = 'nd_pendientes_filtros_v1';
+const DEFAULT_FILTERS = { scope: 'mine', tipo: '', obra: '', resp: '', showDone: false, group: false };
+const DONE_DAYS = 7;
+
+let ctx = null;
+let items = [];          // open + done in the last DONE_DAYS days
+let filters = { ...DEFAULT_FILTERS };
+let expandedId = null;
+let lastLoad = 0;
+
+function loadFilters() {
+  try {
+    const raw = localStorage.getItem(FILTERS_KEY);
+    const saved = raw ? JSON.parse(raw) : {};
+    return { ...DEFAULT_FILTERS, ...(saved && typeof saved === 'object' ? saved : {}) };
+  } catch (e) { return { ...DEFAULT_FILTERS }; }
+}
+function saveFilters() {
+  try { localStorage.setItem(FILTERS_KEY, JSON.stringify(filters)); } catch (e) { /* private mode */ }
+}
+
+const $ = id => document.getElementById(id);
+
+// ── INIT ──────────────────────────────────────────────────────
+async function init() {
+  const { data: { session } } = await authClient.auth.getSession();
+  if (!session) { window.location.href = '../login.html'; return; }
+
+  const { data: profile } = await authClient
+    .from('user_profiles')
+    .select('full_name, role')
+    .eq('id', session.user.id)
+    .single();
+
+  if (!profile || !ALLOWED_ROLES.includes(profile.role)) {
+    window.location.href = '../index.html';
+    return;
+  }
+
+  ctx = NDP.makeCtx({ sb: authClient, role: profile.role, userId: session.user.id, userName: profile.full_name, base: '../' });
+  filters = loadFilters();
+  // Deep link from an obra card: ?obra=p:<proyecto_id> | c:<codigo_obra>
+  const qsObra = new URLSearchParams(location.search).get('obra');
+  if (qsObra && /^(p:\d+|c:.{1,40})$/.test(qsObra)) {
+    filters.obra = qsObra;
+    filters.scope = 'all';
+    filters.resp = '';
+  }
+
+  $('portal-username').textContent = profile.full_name;
+  $('app-loading').style.display = 'none';
+  $('app-header').style.display = 'block';
+  $('app-content').style.display = 'block';
+
+  bindEvents();
+  await reload();
+  $('qaText').focus();
+}
+
+async function reload(silent) {
+  if (!silent) {
+    $('list').innerHTML = '<div class="loader"><div class="spinner"></div>Cargando pendientes…</div>';
+  }
+  try {
+    const since = new Date(Date.now() - DONE_DAYS * 86400000).toISOString();
+    const [open, done] = await Promise.all([
+      NDP.api.list(authClient, q => q.eq('estado', 'ABIERTO')),
+      NDP.api.list(authClient, q => q.eq('estado', 'HECHO').gte('hecho_en', since)),
+    ]);
+    items = open.concat(done);
+    const filterPy = filters.obra.startsWith('p:') ? [Number(filters.obra.slice(2))] : [];
+    await Promise.all([
+      NDP.loadProjects(ctx, {
+        activos: true,
+        ids: items.map(p => p.proyecto_id).concat(filterPy),
+        codes: items.map(p => p.codigo_obra),
+      }),
+      NDP.loadObras(ctx),
+      NDP.loadPeople(ctx),
+    ]);
+    lastLoad = Date.now();
+    fillSelects();
+    render();
+  } catch (e) {
+    console.error('reload', e);
+    $('list').innerHTML = '<div class="list-card"><div class="empty">No se pudieron cargar los pendientes.<small>Revisá la conexión y tocá “Actualizar”.</small></div></div>';
+  }
+}
+
+// ── SELECTS ───────────────────────────────────────────────────
+function fillSelects() {
+  const keep = id => $(id).value;
+
+  const qaTipo = keep('qaTipo') || 'OTRO';
+  $('qaTipo').innerHTML = NDP.tipoOptionsHtml(qaTipo);
+
+  const qaObra = $('qaObra').options.length ? keep('qaObra') : (filters.obra && filters.obra !== 'none' ? filters.obra : '');
+  $('qaObra').innerHTML = '<option value="">Sin obra</option>' + NDP.obraOptionsHtml(ctx, qaObra);
+
+  const qaResp = $('qaResp').options.length ? keep('qaResp') : ctx.userId;
+  $('qaResp').innerHTML = '<option value="">Sin responsable</option>' + NDP.peopleOptionsHtml(ctx, qaResp);
+
+  $('fTipo').innerHTML = '<option value="">Todos los tipos</option>' +
+    NDP.TIPOS.map(t => `<option value="${t.v}"${filters.tipo === t.v ? ' selected' : ''}>${t.l}</option>`).join('');
+
+  // Obra filter: only obras that have pendientes, plus the current selection.
+  const keys = new Set(items.map(p => NDP.obraKey(p, ctx)).filter(Boolean));
+  if (filters.obra && filters.obra !== 'none') keys.add(filters.obra);
+  const obras = [...keys].map(k => NDP.obraInfo(k, ctx)).sort((a, b) => a.short.localeCompare(b.short, 'es'));
+  $('fObra').innerHTML = '<option value="">Todas las obras</option>' +
+    `<option value="none"${filters.obra === 'none' ? ' selected' : ''}>Sin obra</option>` +
+    obras.map(o => `<option value="${esc(o.key)}"${filters.obra === o.key ? ' selected' : ''}>${esc(o.full)}</option>`).join('');
+
+  const respIds = new Set(items.map(p => p.responsable_id).filter(Boolean));
+  NDP.peopleSorted(ctx).forEach(p => respIds.add(p.id));
+  if (filters.resp && filters.resp !== 'none') respIds.add(filters.resp);
+  const people = [...respIds]
+    .map(id => ({ id, name: id === ctx.userId ? NDP.personName(id, ctx) + ' (yo)' : NDP.personName(id, ctx) }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  $('fResp').innerHTML = '<option value="">Todos los responsables</option>' +
+    `<option value="none"${filters.resp === 'none' ? ' selected' : ''}>Sin responsable</option>` +
+    people.map(p => `<option value="${esc(p.id)}"${filters.resp === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+
+  $('fGroup').checked = !!filters.group;
+  $('fDone').checked = !!filters.showDone;
+}
+
+// ── FILTER & RENDER ───────────────────────────────────────────
+function matches(p) {
+  if (filters.scope === 'mine') {
+    if (p.responsable_id !== ctx.userId) return false;
+  } else if (filters.resp) {
+    if (filters.resp === 'none' ? p.responsable_id : p.responsable_id !== filters.resp) return false;
+  }
+  if (filters.tipo && p.tipo !== filters.tipo) return false;
+  if (filters.obra) {
+    const k = NDP.obraKey(p, ctx);
+    if (filters.obra === 'none' ? k : k !== filters.obra) return false;
+  }
+  return true;
+}
+
+function rowFor(p, opts) {
+  const expanded = expandedId === p.id;
+  return NDP.rowHtml(p, ctx, {
+    editable: true,
+    expanded,
+    hideResp: filters.scope === 'mine',
+    hideObra: opts && opts.hideObra,
+    extraHtml: expanded ? editorHtml(p) : '',
+  });
+}
+
+function editorHtml(p) {
+  const creador = p.creado_por ? (p.creado_por === ctx.userId ? 'vos' : NDP.personName(p.creado_por, ctx)) : '';
+  return `<div class="ndp-edit">
+    <label><span>Tipo</span><select data-field="tipo">${NDP.tipoOptionsHtml(p.tipo)}</select></label>
+    <label><span>Obra / PY</span><select data-field="obra"><option value="">Sin obra</option>${NDP.obraOptionsHtml(ctx, NDP.obraKey(p, ctx))}</select></label>
+    <label><span>Responsable</span><select data-field="responsable_id"><option value="">Sin responsable</option>${NDP.peopleOptionsHtml(ctx, p.responsable_id)}</select></label>
+    <label><span>Vence</span><input type="date" data-field="vence_el" value="${esc(p.vence_el || '')}"></label>
+    <div class="ndp-edit-foot">
+      <span class="ndp-edit-info">Creado ${esc(NDP.fmtTimestamp(p.created_at))}${creador ? ' por ' + esc(creador) : ''}</span>
+      ${ctx.role === 'admin' ? '<button type="button" class="btn-danger" data-act="delete">Borrar</button>' : ''}
+      <button type="button" class="btn-ghost" data-act="expand">Listo</button>
+    </div>
+  </div>`;
+}
+
+function render() {
+  // Scope buttons and the responsable filter (meaningless in "Mis pendientes").
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('active', b.dataset.scope === filters.scope));
+  $('fResp').disabled = filters.scope === 'mine';
+  $('fResp').title = filters.scope === 'mine' ? 'Pasá a “Todos” para filtrar por responsable' : '';
+
+  const visible = items.filter(matches);
+  const open = NDP.sortOpen(visible.filter(p => p.estado === 'ABIERTO'));
+  const done = NDP.sortDone(visible.filter(p => p.estado === 'HECHO'));
+
+  const vencidos = open.filter(p => NDP.dueState(p) === 'overdue').length;
+  const pronto = open.filter(p => NDP.dueState(p) === 'soon').length;
+  const totalOpen = items.filter(p => p.estado === 'ABIERTO').length;
+  const parts = [`<b>${open.length}</b> ${open.length === 1 ? 'abierto' : 'abiertos'}`];
+  if (vencidos) parts.push(`<span class="s-red">${vencidos} ${vencidos === 1 ? 'vencido' : 'vencidos'}</span>`);
+  if (pronto) parts.push(`<span class="s-amber">${pronto} ${pronto === 1 ? 'vence' : 'vencen'} hoy o mañana</span>`);
+  if (open.length !== totalOpen) parts.push(`${totalOpen} en total sin filtros`);
+  $('summary').innerHTML = parts.join(' · ');
+
+  let html;
+  if (!open.length) {
+    const filtered = filters.scope !== 'all' || filters.tipo || filters.obra || filters.resp;
+    html = `<div class="list-card"><div class="empty">${filtered
+      ? 'No hay pendientes abiertos con estos filtros.<small>Probá con “Todos” o limpiá los filtros.</small>'
+      : 'No hay pendientes abiertos.<small>Escribí uno arriba y apretá Enter.</small>'}</div></div>`;
+  } else if (filters.group) {
+    const groups = new Map();
+    open.forEach(p => {
+      const k = NDP.obraKey(p, ctx) || '';
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(p);
+    });
+    // Insertion order follows the sorted list: the group with the most urgent item goes first.
+    const keys = [...groups.keys()].filter(Boolean);
+    if (groups.has('')) keys.push('');
+    html = keys.map(k => {
+      const info = k ? NDP.obraInfo(k, ctx) : null;
+      const title = !info ? 'Sin obra'
+        : info.href ? `<a href="${esc(info.href)}">${esc(info.full)}</a>` : esc(info.full);
+      const rows = groups.get(k);
+      return `<section class="grp"><h3 class="grp-title">${title}<span class="grp-n">${rows.length}</span></h3>
+        <div class="list-card"><ul class="ndp-list">${rows.map(p => rowFor(p, { hideObra: true })).join('')}</ul></div></section>`;
+    }).join('');
+  } else {
+    html = `<div class="list-card"><ul class="ndp-list">${open.map(p => rowFor(p)).join('')}</ul></div>`;
+  }
+  $('list').innerHTML = `<div class="ndp">${html}</div>`;
+
+  $('doneWrap').innerHTML = filters.showDone
+    ? `<section class="done-sec ndp"><h3 class="grp-title">Hechos · últimos ${DONE_DAYS} días<span class="grp-n">${done.length}</span></h3>
+        <div class="list-card">${done.length
+          ? `<ul class="ndp-list">${done.map(p => rowFor(p)).join('')}</ul>`
+          : '<div class="empty">Nada marcado como hecho en estos días.</div>'}</div></section>`
+    : '';
+}
+
+// ── ACTIONS ───────────────────────────────────────────────────
+function findItem(id) { return items.find(p => p.id === id); }
+function replaceItem(row) { items = items.map(p => (p.id === row.id ? row : p)); }
+
+async function onToggle(cb) {
+  const li = cb.closest('.ndp-item');
+  const p = findItem(Number(li.dataset.id));
+  if (!p) return;
+  try {
+    const row = await NDP.toggle(ctx, p, li);
+    replaceItem(row);
+    if (expandedId === row.id && row.estado === 'HECHO' && !filters.showDone) expandedId = null;
+    render();
+    if (row.estado === 'HECHO' && !filters.showDone) showToast('Hecho ✓');
+  } catch (e) {
+    console.error('toggle', e);
+    showToast('No se pudo actualizar el pendiente.', 'error');
+  }
+}
+
+async function onFieldChange(el) {
+  const li = el.closest('.ndp-item');
+  const id = Number(li.dataset.id);
+  const p = findItem(id);
+  if (!p) return;
+  const v = el.value;
+  let patch;
+  switch (el.dataset.field) {
+    case 'tipo': patch = { tipo: v || 'OTRO' }; break;
+    case 'obra': patch = NDP.obraPatch(v, ctx); break;
+    case 'responsable_id': patch = { responsable_id: v || null }; break;
+    case 'vence_el': patch = { vence_el: v || null }; break;
+    default: return;
+  }
+  el.disabled = true;
+  try {
+    replaceItem(await NDP.api.update(authClient, id, patch));
+    render();
+  } catch (e) {
+    console.error('update', e);
+    showToast('No se pudo guardar el cambio.', 'error');
+    render();
+  }
+}
+
+function startEdit(box) {
+  const li = box.closest('.ndp-item');
+  const id = Number(li.dataset.id);
+  const p = findItem(id);
+  if (!p || p.estado !== 'ABIERTO') return;
+  box.removeAttribute('data-act');
+  box.removeAttribute('role');
+  box.removeAttribute('tabindex');
+  box.innerHTML = '<input class="ndp-input ndp-text-input" maxlength="500" aria-label="Editar texto">';
+  const input = box.firstChild;
+  input.value = p.texto;
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+  let finished = false;
+  const finish = async save => {
+    if (finished) return;
+    finished = true;
+    const v = input.value.trim();
+    if (save && v && v !== p.texto) {
+      input.disabled = true;
+      try {
+        replaceItem(await NDP.api.update(authClient, id, { texto: v }));
+      } catch (e) {
+        console.error('edit text', e);
+        showToast('No se pudo guardar el texto.', 'error');
+      }
+    }
+    render();
+  };
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+  });
+  input.addEventListener('blur', () => finish(true));
+}
+
+async function onDelete(id) {
+  const p = findItem(id);
+  if (!p || ctx.role !== 'admin') return;
+  if (!confirm('¿Borrar este pendiente? No se puede deshacer.\n\n' + p.texto)) return;
+  try {
+    await NDP.api.remove(authClient, id);
+    items = items.filter(x => x.id !== id);
+    expandedId = null;
+    render();
+    showToast('Pendiente borrado');
+  } catch (e) {
+    console.error('delete', e);
+    showToast('No se pudo borrar el pendiente.', 'error');
+  }
+}
+
+async function onQuickAdd(ev) {
+  ev.preventDefault();
+  const input = $('qaText');
+  const texto = input.value.trim();
+  if (!texto) { input.focus(); return; }
+  const row = {
+    texto,
+    tipo: $('qaTipo').value || 'OTRO',
+    ...NDP.obraPatch($('qaObra').value, ctx),
+    responsable_id: $('qaResp').value || null,
+    vence_el: $('qaVence').value || null,
+  };
+  const btn = $('qaBtn');
+  btn.disabled = true;
+  input.disabled = true;
+  try {
+    const created = await NDP.api.create(authClient, row);
+    items.push(created);
+    input.value = '';
+    $('qaVence').value = '';
+    fillSelects();
+    render();
+    showToast(matches(created) ? 'Pendiente agregado' : 'Agregado — no se ve con los filtros actuales');
+  } catch (e) {
+    console.error('create', e);
+    showToast('No se pudo guardar el pendiente.', 'error');
+  } finally {
+    btn.disabled = false;
+    input.disabled = false;
+    input.focus();
+  }
+}
+
+function setFilter(key, value) {
+  filters[key] = value;
+  saveFilters();
+  // Quick add follows the obra filter, so new items land where you are looking.
+  if (key === 'obra' && value && value !== 'none') {
+    fillSelects();
+    $('qaObra').value = value;
+  }
+  render();
+}
+
+function bindEvents() {
+  $('qa').addEventListener('submit', onQuickAdd);
+
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setFilter('scope', b.dataset.scope)));
+  $('fTipo').addEventListener('change', e => setFilter('tipo', e.target.value));
+  $('fObra').addEventListener('change', e => setFilter('obra', e.target.value));
+  $('fResp').addEventListener('change', e => setFilter('resp', e.target.value));
+  $('fGroup').addEventListener('change', e => setFilter('group', e.target.checked));
+  $('fDone').addEventListener('change', e => setFilter('showDone', e.target.checked));
+  $('btnReload').addEventListener('click', () => reload());
+
+  const root = $('app-content');
+  root.addEventListener('change', e => {
+    const t = e.target;
+    if (t.matches('input[data-act="toggle"]')) onToggle(t);
+    else if (t.matches('.ndp-edit [data-field]')) onFieldChange(t);
+  });
+  root.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]');
+    if (!a || a.tagName === 'INPUT') return;
+    const li = a.closest('.ndp-item');
+    if (!li) return;
+    const id = Number(li.dataset.id);
+    if (a.dataset.act === 'expand') { expandedId = expandedId === id ? null : id; render(); }
+    else if (a.dataset.act === 'edit-text') startEdit(a);
+    else if (a.dataset.act === 'delete') onDelete(id);
+  });
+  root.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-act="edit-text"]')) {
+      e.preventDefault();
+      startEdit(e.target);
+    }
+  });
+
+  // Coming back to the tab after a while: reread quietly, unless something is being edited.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || Date.now() - lastLoad < 60000) return;
+    if (expandedId !== null || document.querySelector('.ndp-text-input')) return;
+    reload(true);
+  });
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg, type) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.className = 'toast'; }, 2600);
+}
+
+init();
+</script>
+</body>
+</html>

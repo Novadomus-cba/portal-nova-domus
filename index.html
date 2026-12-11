@@ -6,6 +6,8 @@
   <title>Nova Domus — Portal</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/nova-domus-isologo-monocromo-navy.svg" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="pendientes/pendientes.js"></script>
+  <link rel="stylesheet" href="pendientes/pendientes.css" />
   <script src="auth-bridge.js"></script>
   <script src="finance-utils.js"></script>
   <style>
@@ -753,6 +755,16 @@
         <div class="panel-card-body" id="agendaBody">Cargando…</div>
       </section>
 
+      <!-- Mis pendientes (pendientes/pendientes.js): abiertos asignados a mí, vencidos primero -->
+      <section class="panel-card" id="cardMisPendientes">
+        <div class="panel-card-header">
+          <span class="panel-card-title">✅ Mis pendientes</span>
+          <span class="panel-card-counts" id="misPendientesCount"></span>
+        </div>
+        <div class="panel-card-body" id="misPendientesBody">Cargando…</div>
+        <a class="panel-card-link" href="pendientes/">Ver todos →</a>
+      </section>
+
       <section class="panel-card" id="cardFinanciero">
         <div class="panel-card-header">
           <span class="panel-card-title">💵 Financiero</span>
@@ -856,10 +868,11 @@
 
   // Personal panel cards visible per role. Card ids match the <section id="..."> in #panelPersonal.
   const PANEL_CARDS_BY_ROLE = {
-    admin: ['cardAgenda', 'cardFinanciero', 'cardAgendaDebitos', 'cardCheques', 'cardPropuestas',
+    admin: ['cardAgenda', 'cardMisPendientes', 'cardFinanciero', 'cardAgendaDebitos', 'cardCheques', 'cardPropuestas',
             'cardInbox', 'cardSitioContador', 'cardSitioHeatmap', 'cardSitioVisitas'],
     contable: ['cardFinanciero', 'cardAgendaDebitos', 'cardCheques'],
-    supervisor: ['cardAgenda', 'cardPropuestas'],
+    supervisor: ['cardAgenda', 'cardMisPendientes', 'cardPropuestas'],
+    comercial: ['cardMisPendientes'],
   };
 
   // Definición de módulos: qué roles tienen acceso a cada uno
@@ -872,6 +885,15 @@
       url: 'comercial/index.html',
       roles: ['admin', 'comercial'],
       group: 'sales',
+    },
+    {
+      id: 'pendientes',
+      name: 'Pendientes',
+      icon: '✅',
+      desc: 'Lista de tareas del equipo: compras, visitas, trámites y cobros, por obra y responsable.',
+      url: 'pendientes/index.html',
+      roles: ['admin', 'supervisor', 'comercial'],
+      group: 'operations',
     },
     {
       id: 'cuadrilla',
@@ -1002,6 +1024,7 @@
     }
 
     const { full_name, role } = profile;
+    panelUser = { role, userId: session.user.id, fullName: full_name };
 
     // Cuenta compartida de cuadrilla: su único módulo es Plano de Instalación → Revisiones.
     if (role === 'tecnico') {
@@ -1057,7 +1080,7 @@
       });
     }
 
-    // Panel Personal: admin, contable y supervisor, cada uno con sus tarjetas
+    // Panel Personal: admin, contable, supervisor y comercial, cada uno con sus tarjetas
     // (PANEL_CARDS_BY_ROLE). Los demás roles no ven el panel.
     const panelCards = PANEL_CARDS_BY_ROLE[role];
     if (panelCards) {
@@ -1079,7 +1102,7 @@
     window.location.href = 'login.html';
   }
 
-  // ──────────────── Panel Personal (admin, contable, supervisor) ────────────────
+  // ──────────────── Panel Personal (admin, contable, supervisor, comercial) ────────────────
 
   const PRIORIDAD_ORDEN = { CRITICO: 0, ATENCION: 1, OPORTUNIDAD: 2 };
 
@@ -1715,6 +1738,8 @@
   // Tarjetas del panel del usuario logueado (PANEL_CARDS_BY_ROLE[role]);
   // las guarda initPanelPersonal para que el refresh pida lo mismo.
   let currentPanelCards = [];
+  // Usuario logueado, para las tarjetas que filtran por él (Mis pendientes).
+  let panelUser = null;
 
   // Vuelve a leer desde Supabase los datos de las tarjetas visibles.
   // No dispara ninguna sincronizacion nueva contra Gmail/Calendar (esa sigue
@@ -1767,6 +1792,14 @@
     // Se pinta sola (manejo de errores adentro); Confirmar/Rechazar la recarga
     // sin repetir todo el panel.
     const agendaDebitosPromise = shows('cardAgendaDebitos') ? cargarAgendaDebitos() : Promise.resolve();
+
+    // Mis pendientes: se pinta sola (errores adentro) y se puede tildar desde la tarjeta.
+    if (shows('cardMisPendientes') && panelUser) {
+      NDPendientes.mountMine(document.getElementById('misPendientesBody'), {
+        sb: client, role: panelUser.role, userId: panelUser.userId, userName: panelUser.fullName,
+        base: '', countEl: document.getElementById('misPendientesCount'), max: 8,
+      });
+    }
 
     const skip = Promise.resolve(null);
     const [agenda, inbox, propuestas, cheques7d, movimientos, chequesEmitidos, chequesRecibidos, saldoActualResult, sitioSemana, sitioHeatmap] = await Promise.allSettled([

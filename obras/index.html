@@ -6,6 +6,7 @@
 <title>Nova Domus — Obras</title>
 <link rel="icon" type="image/svg+xml" href="../assets/logo/nova-domus-isologo-monocromo-navy.svg" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="../pendientes/pendientes.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -873,6 +874,7 @@ tr:last-child td{border-bottom:none}tr:hover td{background:var(--bg3)}
 <div id="toast"></div>
 
 <script src="../auth-bridge.js"></script>
+<script src="../pendientes/pendientes.js"></script>
 <script>
 // ── AUTH ─────────────────────────────────────────────────────
 const AUTH_URL      = 'https://vvwnyszcfindtuvojqgs.supabase.co';
@@ -1367,6 +1369,8 @@ async function renderObraDetalle(id){
       </div>
     </div>`:''}
 
+    <div id="ndpObraSlot"></div>
+
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
       <div class="kpi"><div class="kpi-l">Presupuesto</div>
         <div class="kpi-v">${f$(obra.presupuesto_total_pesos)}</div>
@@ -1509,6 +1513,19 @@ async function renderObraDetalle(id){
       <button class="btn btn-g btn-sm" onclick="openImportarFacturas('${id}')">📦 Importar facturas de materiales</button>
     </div>
   `;
+  mountPendientesObra(obra);
+}
+
+// Bloque "Pendientes" de la obra (pendientes/pendientes.js). Junta los de su codigo_obra y los
+// del proyecto vinculado (proyectos.obra_codigo_vinculado); alta rápida ya ligada a la obra.
+function mountPendientesObra(obra){
+  const slot=document.getElementById('ndpObraSlot');
+  if(!slot||!window.NDPendientes) return;
+  NDPendientes.mountObra(slot,{
+    sb:authClient, role:currentUserRole, userId:currentUserId,
+    userName:document.getElementById('portal-username').textContent, base:'../',
+    codigoObra:obra.codigo_obra||null,
+  });
 }
 
 async function toggleDatosConfiables(id, current){
