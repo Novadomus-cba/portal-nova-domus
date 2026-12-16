@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="pendientes/pendientes.css" />
   <script src="auth-bridge.js"></script>
   <script src="finance-utils.js"></script>
+  <script src="plano-instalacion/agenda.js"></script>
+  <link rel="stylesheet" href="plano-instalacion/agenda.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Michroma&display=swap');
 
@@ -747,6 +749,19 @@
       <span class="refresh-status" id="refreshStatus"></span>
     </div>
     <div class="panel-grid">
+      <!-- Agenda de obras (plano-instalacion/agenda.js): Mi semana + novedades que esperan a dirección -->
+      <section class="panel-card" id="cardMiSemana">
+        <div id="miSemanaBody"></div>
+      </section>
+
+      <section class="panel-card" id="cardDecision">
+        <div class="panel-card-header">
+          <span class="panel-card-title">⚑ Requiere tu decisión</span>
+          <span class="panel-card-counts" id="decisionCount"></span>
+        </div>
+        <div id="decisionBody"></div>
+      </section>
+
       <section class="panel-card" id="cardAgenda">
         <div class="panel-card-header">
           <span class="panel-card-title">📅 Agenda</span>
@@ -868,12 +883,18 @@
 
   // Personal panel cards visible per role. Card ids match the <section id="..."> in #panelPersonal.
   const PANEL_CARDS_BY_ROLE = {
-    admin: ['cardAgenda', 'cardMisPendientes', 'cardFinanciero', 'cardAgendaDebitos', 'cardCheques', 'cardPropuestas',
+    admin: ['cardMiSemana', 'cardDecision', 'cardAgenda', 'cardMisPendientes', 'cardFinanciero', 'cardAgendaDebitos', 'cardCheques', 'cardPropuestas',
             'cardInbox', 'cardSitioContador', 'cardSitioHeatmap', 'cardSitioVisitas'],
     contable: ['cardFinanciero', 'cardAgendaDebitos', 'cardCheques'],
-    supervisor: ['cardAgenda', 'cardMisPendientes', 'cardPropuestas'],
+    supervisor: ['cardMiSemana', 'cardAgenda', 'cardMisPendientes', 'cardPropuestas'],
     comercial: ['cardMisPendientes'],
+    programacion: ['cardMiSemana'],
   };
+
+  // Cards rendered by NDAgenda (plano-instalacion/agenda.js). They mount once and reload
+  // themselves after every change; "Actualizar" calls NDAgenda.refresh().
+  const AGENDA_CARDS = ['cardMiSemana', 'cardDecision'];
+  let agendaMounted = false;
 
   // Definición de módulos: qué roles tienen acceso a cada uno
   const ALL_MODULES = [
@@ -1013,7 +1034,7 @@
     // Obtener perfil y rol
     const { data: profile, error } = await client
       .from('user_profiles')
-      .select('full_name, role')
+      .select('full_name, role, tecnico_id')
       .eq('id', session.user.id)
       .single();
 
@@ -1089,6 +1110,20 @@
       });
       document.getElementById('homeNav').style.display = 'flex';
       showHomeView('panel');
+      if (panelCards.some(id => AGENDA_CARDS.includes(id))) {
+        NDAgenda.init({
+          sb: client, base: 'plano-instalacion/', role, fullName: full_name,
+          tecnicoId: profile.tecnico_id || null, userId: session.user.id,
+        });
+        // Mi semana: agenda_mia() with the user's técnico; shared accounts pick "¿Quién sos?".
+        if (panelCards.includes('cardMiSemana')) {
+          NDAgenda.mountWeek(document.getElementById('miSemanaBody'), { mode: 'mine', title: 'Mi semana' });
+        }
+        if (panelCards.includes('cardDecision')) {
+          NDAgenda.mountDecisiones(document.getElementById('decisionBody'), { countEl: document.getElementById('decisionCount') });
+        }
+        agendaMounted = true;
+      }
       initPanelPersonal(panelCards); // no await: does not block first paint
     }
 
@@ -1753,6 +1788,7 @@
     icon.classList.add('spinning');
     status.textContent = 'Actualizando…';
     try {
+      if (agendaMounted) NDAgenda.refresh();
       await initPanelPersonal(currentPanelCards);
       status.textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
