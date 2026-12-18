@@ -1225,7 +1225,7 @@
   // Se usa para excluir a los técnicos categoría SUPERVISOR de la base de comisión.
   function loadCategorias(refDate) {
     return sbGet(
-      'cuadrilla_tarifas?select=tecnico_id,categoria,sin_minimo_horas,fecha_desde,fecha_hasta' +
+      'cuadrilla_tarifas?select=tecnico_id,categoria,sin_minimo_horas,almuerzo_ars,fecha_desde,fecha_hasta' +
       '&fecha_desde=lte.' + refDate +
       '&or=(fecha_hasta.is.null,fecha_hasta.gte.' + refDate + ')'
     ).then(function(rows) {
@@ -1513,6 +1513,9 @@
   function buildEditForm(j) {
     function v(x)   { return x == null ? '' : String(x); }
     function tv(x)  { return x ? x.slice(0, 5) : ''; }
+    // No lunch in the tariff: locked, unless the row already has one (so it can still be corrected to 0).
+    var tar     = categoriaMap[j.tecnico_id];
+    var almLock = !!tar && !num(tar.almuerzo_ars) && !num(j.almuerzo);
 
     return '<div class="form-section">' +
         '<div class="form-section-title">Horario</div>' +
@@ -1535,7 +1538,7 @@
       '<div class="form-section">' +
         '<div class="form-section-title">Viáticos</div>' +
         '<div class="form-grid">' +
-          '<div class="form-field"><label>Almuerzo (ARS)</label><input type="number" id="f-almuerzo" value="' + v(j.almuerzo) + '" min="0" step="1"></div>' +
+          '<div class="form-field"><label>Almuerzo (ARS)</label><input type="number" id="f-almuerzo" value="' + v(j.almuerzo) + '" min="0" step="1"' + (almLock ? ' disabled title="No aplica para este técnico"' : '') + '></div>' +
           '<div class="form-field"><label>Traslados (ARS)</label><input type="number" id="f-traslados" value="' + v(j.traslados) + '" min="0" step="1"></div>' +
           '<div class="form-field"><label>Peaje (ARS)</label><input type="number" id="f-peaje" value="' + v(j.peaje) + '" min="0" step="1"></div>' +
           '<div class="form-field"><label>KM</label><input type="number" id="f-km" value="' + v(j.km) + '" min="0" step="1"></div>' +

@@ -525,7 +525,7 @@ textarea { resize: vertical; min-height: 68px; font-family: inherit; line-height
             <input type="checkbox" id="chk-almuerzo" onchange="recalcular()">
             <span class="tog-slider"></span>
           </label>
-          <span class="tog-label">Almuerzo</span>
+          <span class="tog-label" id="lbl-almuerzo">Almuerzo</span>
           <span class="tog-badge" id="badge-alm">revisar en múltiples obras</span>
         </div>
         <div class="field">
@@ -1113,6 +1113,13 @@ function onTecnicoChange() {
   } else {
     info.className = 'tarifa-info';
   }
+  // Tariff with no lunch (almuerzo_ars = 0): the lunch toggle can't be turned on.
+  const sinAlm = !!t && !t.almuerzo_ars;
+  const chk = document.getElementById('chk-almuerzo');
+  chk.disabled = sinAlm;
+  if (sinAlm) chk.checked = false;
+  chk.closest('.toggle-row').style.opacity = sinAlm ? '0.5' : '';
+  document.getElementById('lbl-almuerzo').textContent = sinAlm ? 'Almuerzo — no aplica para este técnico' : 'Almuerzo';
   recalcular();
 }
 
@@ -1881,6 +1888,11 @@ function openEditModal(id) {
   document.getElementById('edit-horas').value     = j.horas_trabajadas ?? '';
   document.getElementById('edit-jornal').value    = j.jornal    || '';
   document.getElementById('edit-almuerzo').value  = j.almuerzo  || '';
+  // No lunch in the tariff: locked, unless the row already has one (so it can still be corrected to 0).
+  const tEdit = TECNICOS[nombre];
+  const almLock = !!tEdit && !tEdit.almuerzo_ars && !Number(j.almuerzo);
+  document.getElementById('edit-almuerzo').disabled = almLock;
+  document.getElementById('edit-almuerzo').title    = almLock ? 'No aplica para este técnico' : '';
   document.getElementById('edit-traslados').value = j.traslados || '';
   document.getElementById('edit-peaje').value     = j.peaje     || '';
   document.getElementById('edit-km').value        = j.km        || '';
