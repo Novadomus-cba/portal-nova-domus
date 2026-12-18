@@ -1353,10 +1353,12 @@
   function calcTotales(jornadas) {
     var jornal = 0, almuerzo = 0, viaticos = 0, adelantos = 0, compras = 0, otros = 0, horas = 0;
     var jornalPago = 0, horasExtra = 0, mens = false;
+    // A week can mix salaried and hourly days (tariff change mid-week): keep both parts apart.
+    var jornalExtra = 0, jornalHora = 0, hourly = false;
     jornadas.forEach(function(j) {
       jornal    += num(j.jornal);
-      if (isMens(j)) { mens = true; jornalPago += num(j.jornal_extra); horasExtra += num(j.horas_extra); }
-      else           { jornalPago += num(j.jornal); }
+      if (isMens(j)) { mens = true;   jornalExtra += num(j.jornal_extra); horasExtra += num(j.horas_extra); }
+      else           { hourly = true; jornalHora  += num(j.jornal); }
       almuerzo  += num(j.almuerzo);
       viaticos  += num(j.almuerzo) + num(j.traslados) + num(j.peaje); // km is a quantity, already priced in traslados
       adelantos += num(j.adelantos);
@@ -1364,9 +1366,11 @@
       otros     += num(j.otros);
       horas     += num(j.horas_trabajadas);
     });
+    jornalPago = jornalExtra + jornalHora;
     var neto = jornalPago + viaticos + otros + compras - adelantos;
     return { jornal: jornal, almuerzo: almuerzo, viaticos: viaticos, adelantos: adelantos, compras: compras, otros: otros, horas: horas, neto: neto,
-             jornalPago: jornalPago, horasExtra: horasExtra, mens: mens };
+             jornalPago: jornalPago, horasExtra: horasExtra, mens: mens,
+             jornalExtra: jornalExtra, jornalHora: jornalHora, hourly: hourly, mixed: mens && hourly };
   }
 
   function fmtHoras(h) { return (Math.round(h * 10) / 10).toString().replace('.', ',') + ' h'; }
@@ -1375,15 +1379,14 @@
     var tid = c.tid, nombre = c.nombre, jornadas = c.jornadas, t = c.t;
     var dias     = jornadas.length;
     var negClass = t.neto < 0 ? ' neg' : '';
-    var chips = t.mens ? [
-      '<span class="chip">Horas extra <b>' + fmtHoras(t.horasExtra) + '</b></span>',
-      '<span class="chip">Jornal extra <b>' + fmtMoney(t.jornalPago) + '</b></span>',
-      '<span class="chip">Viáticos <b>' + fmtMoney(t.viaticos) + '</b></span>',
-      '<span class="chip" title="Todas las horas a valor hora: es el costo que se imputa a la obra. Las horas de contrato las cubre el sueldo.">Imputado a obra <b>' + fmtMoney(t.jornal) + '</b></span>'
-    ] : [
-      '<span class="chip">Jornal <b>'   + fmtMoney(t.jornal)   + '</b></span>',
-      '<span class="chip">Viáticos <b>' + fmtMoney(t.viaticos) + '</b></span>'
-    ];
+    var chips = [];
+    if (t.mens) {
+      chips.push('<span class="chip">Horas extra <b>' + fmtHoras(t.horasExtra) + '</b></span>');
+      chips.push('<span class="chip">Jornal extra <b>' + fmtMoney(t.jornalExtra) + '</b></span>');
+    }
+    if (t.hourly) chips.push('<span class="chip">Jornal' + (t.mixed ? ' por hora' : '') + ' <b>' + fmtMoney(t.jornalHora) + '</b></span>');
+    chips.push('<span class="chip">Viáticos <b>' + fmtMoney(t.viaticos) + '</b></span>');
+    if (t.mens) chips.push('<span class="chip" title="Todas las horas a valor hora: es el costo que se imputa a la obra. Las horas de contrato las cubre el sueldo.">Imputado a obra <b>' + fmtMoney(t.jornal) + '</b></span>');
     if (t.otros)     chips.push('<span class="chip">Otros <b>'          + fmtMoney(t.otros)     + '</b></span>');
     if (t.compras)   chips.push('<span class="chip">Compras <b>'          + fmtMoney(t.compras)   + '</b></span>');
     if (t.adelantos) chips.push('<span class="chip neg">Adelantos <b>−' + fmtMoney(t.adelantos) + '</b></span>');
@@ -1421,7 +1424,7 @@
         '<div class="avatar">'   + esc(initials(nombre)) + '</div>' +
         '<div class="tc-info">'  +
           '<div class="tc-name">' + esc(nombre) + '</div>' +
-          '<div class="tc-meta">' + dias + ' día' + (dias !== 1 ? 's' : '') + ' · ' + t.horas.toFixed(1) + 'h' + (t.mens ? ' · mensualizado' : '') + '</div>' +
+          '<div class="tc-meta">' + dias + ' día' + (dias !== 1 ? 's' : '') + ' · ' + t.horas.toFixed(1) + 'h' + (t.mixed ? ' · mensualizado y por hora' : (t.mens ? ' · mensualizado' : '')) + '</div>' +
         '</div>' +
         '<div class="tc-neto">' +
           '<div class="neto-amt' + negClass + '">' + fmtMoney(t.neto) + '</div>' +
@@ -1434,10 +1437,9 @@
       '<div class="tc-detail">' +
         jornadas.map(buildDayRow).join('') +
         '<div class="tc-totals">' +
-          (t.mens
-            ? '<div class="tf-item"><div class="tf-lbl">Jornal extra (' + fmtHoras(t.horasExtra) + ')</div><div class="tf-val">' + fmtMoney(t.jornalPago) + '</div></div>' +
-              '<div class="tf-item"><div class="tf-lbl">Imputado a obra</div><div class="tf-val" style="color:var(--muted)">' + fmtMoney(t.jornal) + '</div></div>'
-            : '<div class="tf-item"><div class="tf-lbl">Jornal</div><div class="tf-val">'   + fmtMoney(t.jornal)   + '</div></div>') +
+          (t.mens ? '<div class="tf-item"><div class="tf-lbl">Jornal extra (' + fmtHoras(t.horasExtra) + ')</div><div class="tf-val">' + fmtMoney(t.jornalExtra) + '</div></div>' : '') +
+          (t.hourly ? '<div class="tf-item"><div class="tf-lbl">Jornal' + (t.mixed ? ' por hora' : '') + '</div><div class="tf-val">' + fmtMoney(t.jornalHora) + '</div></div>' : '') +
+          (t.mens ? '<div class="tf-item"><div class="tf-lbl">Imputado a obra</div><div class="tf-val" style="color:var(--muted)">' + fmtMoney(t.jornal) + '</div></div>' : '') +
           '<div class="tf-item"><div class="tf-lbl">Viáticos</div><div class="tf-val">' + fmtMoney(t.viaticos) + '</div></div>' +
           (t.compras   ? '<div class="tf-item"><div class="tf-lbl">Compras</div><div class="tf-val">'        + fmtMoney(t.compras)   + '</div></div>' : '') +
           (t.otros     ? '<div class="tf-item"><div class="tf-lbl">Otros</div><div class="tf-val">'          + fmtMoney(t.otros)     + '</div></div>' : '') +
