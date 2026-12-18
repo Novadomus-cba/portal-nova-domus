@@ -854,6 +854,13 @@ textarea { resize: vertical; min-height: 68px; font-family: inherit; line-height
         <label class="lbl">Horas de contrato por día</label>
         <input type="number" id="dtHorasContrato" min="1" max="24" step="0.5" placeholder="8">
       </div>
+      <div class="toggle-row" id="dt-sin-minimo-wrap">
+        <label class="toggle">
+          <input type="checkbox" id="dtSinMinimo">
+          <span class="tog-slider"></span>
+        </label>
+        <span class="tog-label">Sin mínimo de 6 h <small style="color:var(--text-muted)">— trabajo a demanda: cobra las horas reales</small></span>
+      </div>
       <div class="toggle-row">
         <label class="toggle">
           <input type="checkbox" id="dtActivo" checked>
@@ -989,7 +996,7 @@ async function cargarTecnicos() {
   try {
     const [tecs, tarifas] = await Promise.all([
       supa('/rest/v1/cuadrilla_tecnicos?select=id,nombre,activo&activo=eq.true&order=nombre'),
-      supa(`/rest/v1/cuadrilla_tarifas?select=tecnico_id,categoria,subcuadrilla,valor_hora_ars,almuerzo_ars,traslados_ars,valor_km_ars,es_mensualizado,horas_contrato_dia,fecha_desde,fecha_hasta&fecha_desde=lte.${today}&or=(fecha_hasta.is.null,fecha_hasta.gte.${today})`)
+      supa(`/rest/v1/cuadrilla_tarifas?select=tecnico_id,categoria,subcuadrilla,valor_hora_ars,almuerzo_ars,traslados_ars,valor_km_ars,es_mensualizado,horas_contrato_dia,sin_minimo_horas,fecha_desde,fecha_hasta&fecha_desde=lte.${today}&or=(fecha_hasta.is.null,fecha_hasta.gte.${today})`)
     ]);
 
     const tarifaMap = {};
@@ -1028,6 +1035,7 @@ async function cargarTecnicos() {
           subcuadrilla: sub,
           mensualizado: !!t.es_mensualizado,
           horas_contrato: Number(t.horas_contrato_dia) || 0,
+          sin_minimo: !!t.sin_minimo_horas,
         };
         tecOrden.push(t.nombre);
         const opt = document.createElement('option');
@@ -1098,6 +1106,7 @@ function onTecnicoChange() {
     info.className = 'tarifa-info show';
     const parts = [`${t.categoria}`, `${fmt(t.valor_hora)}/hs`];
     if (t.mensualizado) parts.push(`mensualizado · contrato ${t.horas_contrato} h/día`);
+    if (t.sin_minimo)   parts.push('horas reales, sin mínimo de 6 h');
     if (t.almuerzo_ars) parts.push(`almuerzo ${fmt(t.almuerzo_ars)}`);
     if (t.valor_km)     parts.push(`${fmt(t.valor_km)}/km`);
     info.textContent = parts.join(' · ');
@@ -1196,6 +1205,12 @@ function checkAlertas() {
 }
 
 // ── CÁLCULO ───────────────────────────────────────────────────
+// Paid hours: the day's hours with a 6 h floor, unless the tariff pays real hours (sin_minimo_horas).
+function horasAPagar(t, htotal) {
+  if (!(htotal > 0)) return 0;
+  return t.sin_minimo ? htotal : Math.max(htotal, MIN_HORAS);
+}
+
 function recalcular() {
   const nombre = document.getElementById('sel-tecnico').value;
   const btn    = document.getElementById('btn-confirmar');
@@ -1204,14 +1219,14 @@ function recalcular() {
   if (!t) { btn.disabled = true; return; }
 
   const htotal   = horasTotales();
-  const hpago    = htotal > 0 ? Math.max(htotal, MIN_HORAS) : 0;
+  const hpago    = horasAPagar(t, htotal);
   const chkAlm   = document.getElementById('chk-almuerzo').checked;
   const km       = parseFloat(document.getElementById('inp-km').value) || 0;
   const peajes   = parseInt(document.getElementById('inp-peajes').value) || 0;
   const otros    = parseFloat(document.getElementById('inp-otros').value) || 0;
   const adelantos = parseFloat(document.getElementById('inp-adelantos').value) || 0;
 
-  const jornal    = hpago * t.valor_hora;          // all hours (6 h min): job cost
+  const jornal    = hpago * t.valor_hora;          // all hours (6 h min unless the tariff waives it): job cost
   const almuerzo  = chkAlm && htotal > MIN_HORAS ? t.almuerzo_ars : 0;
   const traslados = km * t.valor_km;
   const peajeVal  = peajes * VALOR_PEAJE;
@@ -1310,7 +1325,7 @@ async function guardar() {
   const fecha    = document.getElementById('inp-fecha').value;
   const t        = TECNICOS[nombre];
   const htotal   = horasTotales();
-  const hpago    = htotal > 0 ? Math.max(htotal, MIN_HORAS) : 0;
+  const hpago    = horasAPagar(t, htotal);
   const chkAlm   = document.getElementById('chk-almuerzo').checked;
   const km       = parseFloat(document.getElementById('inp-km').value) || 0;
   const peajes   = parseInt(document.getElementById('inp-peajes').value) || 0;
@@ -1670,6 +1685,7 @@ function renderReporte(rows) {
 
 function buildRepSheet(nombre, rows) {
   const t = repTotals(rows);
+  const sinMinimo = !!(TECNICOS[nombre] && TECNICOS[nombre].sin_minimo);
   const dayHours = {};
   rows.forEach(j => { dayHours[j.fecha] = (dayHours[j.fecha] || 0) + (Number(j.horas_trabajadas) || 0); });
   const body = rows.map(j => {
@@ -1687,7 +1703,7 @@ function buildRepSheet(nombre, rows) {
       <td>${escHtml(obra)}${extras.length ? `<div class="muted">${extras.join(' · ')}</div>` : ''}${j.detalle ? `<div class="muted">${escHtml(j.detalle)}</div>` : ''}</td>
       <td class="num">${horario}<div class="muted">${Number(j.horas_trabajadas) || 0} h${repIsMens(j)
         ? (Number(j.horas_extra) > 0 ? ` · ${repHoras(Number(j.horas_extra))} h extra` : '')
-        : (dayHours[j.fecha] > 0 && dayHours[j.fecha] < MIN_HORAS ? ` · se paga mín. ${MIN_HORAS} h` : '')}</div></td>
+        : (!sinMinimo && dayHours[j.fecha] > 0 && dayHours[j.fecha] < MIN_HORAS ? ` · se paga mín. ${MIN_HORAS} h` : '')}</div></td>
       <td class="num">${fmt(repIsMens(j) ? (Number(j.jornal_extra) || 0) : (j.jornal || 0))}</td>
     </tr>`;
   }).join('');
@@ -2014,7 +2030,7 @@ function renderDatos() {
   cont.innerHTML = TECNICOS_ALL.map(t => {
     const tar = t.tarifa;
     const metaTxt = tar
-      ? `${tar.categoria || '—'} · ${tar.subcuadrilla || '—'} · ${fmt(tar.valor_hora_ars || 0)}/hs${tar.es_mensualizado ? ` · mensualizado ${tar.horas_contrato_dia} h/día` : ''}`
+      ? `${tar.categoria || '—'} · ${tar.subcuadrilla || '—'} · ${fmt(tar.valor_hora_ars || 0)}/hs${tar.es_mensualizado ? ` · mensualizado ${tar.horas_contrato_dia} h/día` : ''}${tar.sin_minimo_horas ? ' · sin mínimo de 6 h' : ''}`
       : 'Sin tarifa cargada';
     return `
       <div class="jornada-card">
@@ -2045,6 +2061,7 @@ function openDatosModal(id = null) {
   document.getElementById('dtValorKm').value      = t?.tarifa?.valor_km_ars || '';
   document.getElementById('dtMensualizado').checked = !!t?.tarifa?.es_mensualizado;
   document.getElementById('dtHorasContrato').value  = t?.tarifa?.horas_contrato_dia || '';
+  document.getElementById('dtSinMinimo').checked    = !!t?.tarifa?.sin_minimo_horas;
   dtToggleMensualizado();
   document.getElementById('dtActivo').checked     = t ? !!t.activo : true;
   document.getElementById('dt-tarifa-warning').style.display = id ? 'flex' : 'none';
@@ -2054,6 +2071,9 @@ function openDatosModal(id = null) {
 function dtToggleMensualizado() {
   const on = document.getElementById('dtMensualizado').checked;
   document.getElementById('dt-horas-contrato-wrap').style.display = on ? '' : 'none';
+  // Salaried pay has no daily minimum to waive.
+  document.getElementById('dt-sin-minimo-wrap').style.display = on ? 'none' : '';
+  if (on) document.getElementById('dtSinMinimo').checked = false;
 }
 
 function closeDatosModal() {
@@ -2079,6 +2099,7 @@ async function guardarTecnicoDato() {
   if (mensualizado && !(horasContrato > 0 && horasContrato <= 24)) {
     showToast('Cargá las horas de contrato por día', 'error'); return;
   }
+  const sinMinimo = !mensualizado && document.getElementById('dtSinMinimo').checked;
 
   const btn = document.getElementById('btn-datos-save');
   btn.disabled = true; btn.textContent = 'Guardando...';
@@ -2107,7 +2128,8 @@ async function guardarTecnicoDato() {
       || Number(cur.traslados_ars   || 0) !== traslados
       || Number(cur.valor_km_ars    || 0) !== valorKm
       || !!cur.es_mensualizado !== mensualizado
-      || Number(cur.horas_contrato_dia || 0) !== Number(horasContrato || 0);
+      || Number(cur.horas_contrato_dia || 0) !== Number(horasContrato || 0)
+      || !!cur.sin_minimo_horas !== sinMinimo;
 
     if (tarifaChanged && (categoria || valorHora || almuerzo || traslados || valorKm)) {
       const hoy = new Date().toISOString().slice(0, 10);
@@ -2116,6 +2138,7 @@ async function guardarTecnicoDato() {
         valor_hora_ars: valorHora, almuerzo_ars: almuerzo,
         traslados_ars: traslados, valor_km_ars: valorKm,
         es_mensualizado: mensualizado, horas_contrato_dia: horasContrato,
+        sin_minimo_horas: sinMinimo,
       };
       if (cur && cur.fecha_desde === hoy && !cur.fecha_hasta) {
         // Tariff already opened today: correct it in place (closing it at "yesterday" would end it

@@ -1225,7 +1225,7 @@
   // Se usa para excluir a los técnicos categoría SUPERVISOR de la base de comisión.
   function loadCategorias(refDate) {
     return sbGet(
-      'cuadrilla_tarifas?select=tecnico_id,categoria,fecha_desde,fecha_hasta' +
+      'cuadrilla_tarifas?select=tecnico_id,categoria,sin_minimo_horas,fecha_desde,fecha_hasta' +
       '&fecha_desde=lte.' + refDate +
       '&or=(fecha_hasta.is.null,fecha_hasta.gte.' + refDate + ')'
     ).then(function(rows) {
@@ -1458,7 +1458,9 @@
     var viaticos = num(j.almuerzo) + num(j.traslados) + num(j.peaje);
     var horas    = num(j.horas_trabajadas);
     var mens     = isMens(j);
-    var bajMin   = !mens && horas > 0 && horas < MIN_HORAS; // salaried: the 6 h minimum only affects job cost, not pay
+    // Salaried: the 6 h minimum only affects job cost, not pay. sin_minimo_horas: real hours are paid.
+    var sinMin   = !!(categoriaMap[j.tecnico_id] && categoriaMap[j.tecnico_id].sin_minimo_horas);
+    var bajMin   = !mens && !sinMin && horas > 0 && horas < MIN_HORAS;
     var horasLbl = horas > 0 ? horas.toFixed(1) + 'h' : '—';
     var horario  = (j.hora_entrada && j.hora_salida) ? j.hora_entrada.slice(0,5) + ' – ' + j.hora_salida.slice(0,5) : '';
 
