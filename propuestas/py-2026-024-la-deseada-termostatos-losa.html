@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-opt="a">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nova Domus">
 <meta property="og:title" content="La Deseada — Termostatos de losa radiante · PY-2026-024">
-<meta property="og:description" content="Adicional: un termostato por cada una de las 13 zonas de losa radiante eléctrica, en dos opciones para elegir. Nova Domus.">
+<meta property="og:description" content="Adicional: un termostato por cada una de las 13 zonas de losa radiante eléctrica, combinando pantallas Shelly Wall Display y termostatos MOES WiFi. Nova Domus.">
 <meta property="og:url" content="https://novadomus-cba.github.io/portal-nova-domus/propuestas/py-2026-024-la-deseada-termostatos-losa.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/Novadomus-cba/portal-nova-domus/main/propuestas/og/py-2026-024-la-deseada-termostatos-losa.png">
 <meta property="og:image:width" content="1200">
@@ -500,25 +500,29 @@ p,.lead{color:#333!important} .sec{padding:22px 0;break-inside:avoid}
 
 
 
-/* selector de opción A/B */
-html[data-opt="a"] .ob, html[data-opt="b"] .oa{display:none!important}
-.opts{display:grid;gap:12px;grid-template-columns:1fr;margin:18px 0 8px}
-@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
-.opt{display:block;width:100%;text-align:left;border:1px solid rgba(200,169,110,.35);
-border-radius:14px;padding:16px 18px;min-height:60px;background:rgba(255,255,255,.02);
-transition:border-color .2s,background .2s}
-.opt b{display:block;font-size:15px;margin-bottom:2px}
-.opt small{display:block;color:var(--grey);font-size:12.5px;line-height:1.45}
-.opt .opt-val{display:block;color:var(--gold);font-family:var(--fd);font-size:15px;
-letter-spacing:1.5px;margin-top:8px}
-.opt .opt-tag{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold)}
-.opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(200,169,110,.12);
-box-shadow:0 0 0 1px var(--gold) inset}
-.section-light .opt{border-color:rgba(20,30,97,.22);background:rgba(20,30,97,.04)}
-.section-light .opt small{color:#5d6078}
-.section-light .opt .opt-val,.section-light .opt .opt-tag{color:var(--navy)}
-.section-light .opt[aria-pressed="true"]{border-color:var(--navy);background:rgba(20,30,97,.09);
-box-shadow:0 0 0 1px var(--navy) inset}
+/* combinador de modelos */
+.mix{border:1px solid rgba(200,169,110,.4);border-radius:16px;padding:6px 18px;margin:16px 0 10px;
+background:rgba(255,255,255,.02)}
+.mix-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mix-info{flex:1;min-width:0}
+.mix-info b{display:block;font-size:15px}
+.mix-info small{display:block;color:var(--grey);font-size:12.5px}
+.mxs{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.mxs button{width:44px;height:44px;border-radius:12px;border:1px solid var(--gold);color:var(--gold);
+font-size:22px;line-height:1}
+.mxs button:disabled{opacity:.3;cursor:default}
+.mxs span{min-width:34px;text-align:center;font-family:var(--fd);font-size:20px;color:var(--gold)}
+.mix-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 0 10px;font-size:13.5px}
+.mix-foot .mx-total{font-family:var(--fd);color:var(--gold);letter-spacing:1.5px;font-size:16px}
+.mix-foot .mx-left.warn{color:#E08A7E}
+.section-light .mix{border-color:rgba(20,30,97,.25);background:rgba(20,30,97,.04)}
+.section-light .mix-row{border-bottom-color:rgba(20,30,97,.12)}
+.section-light .mix-info small{color:#5d6078}
+.section-light .mxs button{border-color:var(--navy);color:var(--navy)}
+.section-light .mxs span,.section-light .mix-foot .mx-total{color:var(--navy)}
+.section-light .mix-foot .mx-left.warn{color:var(--red)}
+.hide{display:none!important}
+@media(max-width:380px){.mix{padding:4px 12px}.mix-row{gap:8px}.mxs{gap:2px}.mxs button{width:38px;height:38px}.mxs span{min-width:28px;font-size:18px}}
 </style>
 
 <style>
@@ -627,10 +631,10 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
     <p class="tagline">Del cable a la app</p>
     <p class="lead" style="margin-top:16px">Mónica y Hugo: este adicional suma un termostato por cada
       zona de losa radiante eléctrica, para ver y ajustar la temperatura de cada ambiente desde la
-      pared. Les proponemos dos opciones para elegir; la instalación de la casa ya quedó preparada.</p>
+      pared. Pueden combinar dos modelos según el lugar; la instalación de la casa ya quedó preparada.</p>
     <div class="meta">
       <span>La Calera · Córdoba</span><span>13 zonas de losa radiante</span>
-      <span>2 opciones para elegir</span><span>Sobre la instalación ya preparada</span>
+      <span>2 modelos para combinar</span><span>Sobre la instalación ya preparada</span>
     </div>
   </div>
 </header>
@@ -657,7 +661,7 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
     <div class="kpi"><span class="figure" data-n="13">13</span>
       <small>zonas de losa radiante, cada una con su termostato</small></div>
     <div class="kpi"><span class="figure" data-n="2">2</span>
-      <small>opciones de termostato para elegir</small></div>
+      <small>modelos para combinar como quieran</small></div>
     <div class="kpi"><span class="figure" data-n="1">1</span>
       <small>temperatura propia por ambiente, sin depender de las demás</small></div>
     <div class="kpi"><span class="figure" data-n="0">0</span>
@@ -666,46 +670,45 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
   <p><b>Qué necesita la obra.</b> La casa tiene 13 zonas de losa radiante eléctrica. Cada una
     necesita un termostato que mida la temperatura del ambiente y prenda o apague la losa
     para sostener la que elijan.</p>
-  <p><b>Qué proponemos.</b> Un termostato por zona, en dos opciones. Las dos miden la
-    temperatura del ambiente, comandan la losa de su zona y se manejan también desde Control4.
+  <p><b>Qué proponemos.</b> Un termostato por zona, combinando dos modelos: la pantalla
+    táctil Shelly Wall Display para los lugares centrales y el termostato MOES WiFi para los más
+    generales. Los dos miden la temperatura del ambiente, comandan la losa de su zona y se manejan
+    también desde Control4.
     En las 6 zonas de mayor potencia, el termostato comanda un relé de potencia Shelly 1 Gen3,
     que es el que conecta la losa.</p>
-  <p class="hint">👆 Tocá una opción para ver su equipo y su inversión en toda la propuesta</p>
-  <div class="opts" role="group" aria-label="Elegir opción de termostato">
-    <button class="opt" data-o="a" aria-pressed="true" onclick="setOpt('a')">
-      <span class="opt-tag">Opción A</span><b>Pantalla táctil Shelly Wall Display</b>
-      <small>Pantalla de vidrio a color de 4" en cada zona.</small>
-      <span class="opt-val">U$D 2.946</span></button>
-    <button class="opt" data-o="b" aria-pressed="false" onclick="setOpt('b')">
-      <span class="opt-tag">Opción B</span><b>Termostato MOES WiFi con perilla</b>
-      <small>Termostato con perilla y pantalla redonda, integrado a Control4.</small>
-      <span class="opt-val">U$D 2.249</span></button>
+  <p class="hint">👆 Elegí cuántos de cada modelo: entre los dos suman las 13 zonas</p>
+  <div class="mix">
+    <div class="mix-row"><div class="mix-info"><b>Pantalla táctil Shelly Wall Display</b>
+      <small>Para los lugares centrales · U$D 216 c/u</small></div>
+      <div class="mxs"><button aria-label="Una pantalla menos" onclick="mx('w',-1)">−</button><span class="mx-w">13</span><button aria-label="Una pantalla más" onclick="mx('w',1)">+</button></div></div>
+    <div class="mix-row"><div class="mix-info"><b>Termostato MOES WiFi con perilla</b>
+      <small>Para los lugares más generales · U$D 155 c/u</small></div>
+      <div class="mxs"><button aria-label="Un termostato menos" onclick="mx('m',-1)">−</button><span class="mx-m">0</span><button aria-label="Un termostato más" onclick="mx('m',1)">+</button></div></div>
+    <div class="mix-foot"><span class="mx-left">13 de 13 zonas cubiertas</span><span class="mx-total">U$D 2.946</span></div>
   </div>
-  <p><b>Inversión.</b> <span class="oa"><span class="cav-val">U$D 2.946</span> por las 13
-    pantallas y los 6 relés</span><span class="ob"><span class="cav-val">U$D 2.249</span> por los
-    13 termostatos, los 6 relés y el driver de Control4</span>, IVA incluido.</p>
+  <p><b>Inversión.</b> <span class="cav-val mx-total">U$D 2.946</span> por <span class="mx-desc"></span>, IVA incluido.</p>
   <p><b>Próximo paso.</b> Confirmar el adicional para comprar los equipos.</p>
 </section>
 
 <section class="sec" id="equipos">
   <p class="eyebrow">01 — Confort</p>
   <h2>Qué se instala</h2>
-  <p class="lead">Un solo modelo de termostato en las 13 zonas, para que todas se vean y se usen
-    igual. Las zonas más grandes suman un relé de potencia en la caja de al lado.</p>
-  <div class="opts" role="group" style="margin-bottom:18px" aria-label="Elegir opción de termostato">
-    <button class="opt" data-o="a" aria-pressed="true" onclick="setOpt('a')">
-      <span class="opt-tag">Opción A</span><b>Pantalla táctil Shelly Wall Display</b>
-      <small>Pantalla de vidrio a color de 4" en cada zona.</small>
-      <span class="opt-val">U$D 2.946</span></button>
-    <button class="opt" data-o="b" aria-pressed="false" onclick="setOpt('b')">
-      <span class="opt-tag">Opción B</span><b>Termostato MOES WiFi con perilla</b>
-      <small>Termostato con perilla y pantalla redonda, integrado a Control4.</small>
-      <span class="opt-val">U$D 2.249</span></button>
+  <p class="lead">Dos modelos para combinar según el lugar: la pantalla táctil donde más se ve y
+    el termostato con perilla donde alcanza con algo simple. Las zonas más grandes suman un relé de
+    potencia en la caja de al lado.</p>
+  <div class="mix">
+    <div class="mix-row"><div class="mix-info"><b>Pantalla táctil Shelly Wall Display</b>
+      <small>Para los lugares centrales · U$D 216 c/u</small></div>
+      <div class="mxs"><button aria-label="Una pantalla menos" onclick="mx('w',-1)">−</button><span class="mx-w">13</span><button aria-label="Una pantalla más" onclick="mx('w',1)">+</button></div></div>
+    <div class="mix-row"><div class="mix-info"><b>Termostato MOES WiFi con perilla</b>
+      <small>Para los lugares más generales · U$D 155 c/u</small></div>
+      <div class="mxs"><button aria-label="Un termostato menos" onclick="mx('m',-1)">−</button><span class="mx-m">0</span><button aria-label="Un termostato más" onclick="mx('m',1)">+</button></div></div>
+    <div class="mix-foot"><span class="mx-left">13 de 13 zonas cubiertas</span><span class="mx-total">U$D 2.946</span></div>
   </div>
   <p class="hint">👆 Tocá cada equipo para ver qué hace</p>
   <div class="devs device-grid">
-    <article class="dev oa"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
-      <span class="dev-title">Pantalla táctil de pared Shelly Wall Display<span class="dc-qty">13 unidades</span></span>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Pantalla táctil de pared Shelly Wall Display<span class="dc-qty"><span class="mx-w">13</span> unidades</span></span>
       <span class="tap-badge">Tocá para abrir</span><span class="arr" aria-hidden="true">▾</span></button>
       <div class="dev-body"><div class="dev-body-flex">
         <img class="dc-photo" src="https://raw.githubusercontent.com/Novadomus-cba/portal-nova-domus/main/assets/inventario/3800235264904.png" alt="Shelly Wall Display" loading="lazy" onload="if(window.refit)refit()" onerror="imgErr(this)">
@@ -713,8 +716,8 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
           Tiene sensor de temperatura, humedad y luz, y funciona como termostato: prende la losa
           cuando el ambiente está por debajo de la temperatura elegida y la apaga al llegar.</p>
       </div></div></article>
-    <article class="dev ob"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
-      <span class="dev-title">Termostato MOES WiFi con perilla<span class="dc-qty">13 unidades</span></span>
+    <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+      <span class="dev-title">Termostato MOES WiFi con perilla<span class="dc-qty"><span class="mx-m">0</span> unidades</span></span>
       <span class="tap-badge">Tocá para abrir</span><span class="arr" aria-hidden="true">▾</span></button>
       <div class="dev-body"><div class="dev-body-flex">
         <img class="dc-photo" src="https://raw.githubusercontent.com/Novadomus-cba/portal-nova-domus/main/assets/inventario/5088.png" alt="Termostato MOES WiFi con perilla" loading="lazy" onload="if(window.refit)refit()" onerror="imgErr(this)">
@@ -731,13 +734,13 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
           del termostato y es el que prende y apaga la losa: soporta hasta 16 A. El termostato le
           da la orden según la temperatura del ambiente.</p>
       </div></div></article>
-    <article class="dev ob"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
+    <article class="dev" id="dev-drv"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
       <span class="dev-title">Driver de integración a Control4<span class="dc-qty">1 para toda la casa</span></span>
       <span class="arr" aria-hidden="true">▾</span></button>
       <div class="dev-body"><p class="dc-desc" style="padding:0 18px 18px">Licencia de software que suma
         los 13 termostatos a Control4, para ver y ajustar la temperatura de cada zona junto con el
         resto de la casa. Es una sola licencia para toda la obra, no una por termostato, y trabaja
-        dentro de la red de la casa.</p></div></article>
+        dentro de la red de la casa. Se suma solo si eligen al menos un termostato MOES.</p></div></article>
   </div>
 
   <p class="hint" style="margin-top:26px">👆 Mové la barra para elegir la temperatura de un ambiente</p>
@@ -770,8 +773,8 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
   <p class="lead">Coordinar varios proveedores es la fuente real de fallas y demoras. Los
     termostatos quedan en las mismas manos que el resto de la tecnología de la casa.</p>
   <div class="flow">
-    <div class="step"><b>01</b><span><strong>Especificación.</strong> Un termostato por zona de losa, sobre la instalación ya preparada.</span></div>
-    <div class="step"><b>02</b><span><strong>Compra de los equipos.</strong> Un solo modelo para toda la casa.</span></div>
+    <div class="step"><b>01</b><span><strong>Especificación.</strong> Un termostato por zona de losa, del modelo que elijan para cada lugar.</span></div>
+    <div class="step"><b>02</b><span><strong>Compra de los equipos.</strong> La combinación que elijan, sin mezclar proveedores.</span></div>
     <div class="step"><b>03</b><span><strong>Colocación.</strong> Cada termostato en su caja, conectado a su zona.</span></div>
     <div class="step"><b>04</b><span><strong>Configuración.</strong> Temperatura y horarios de cada ambiente.</span></div>
     <div class="step"><b>05</b><span><strong>Entrega documentada.</strong> Qué termostato comanda qué zona, probado con ustedes.</span></div>
@@ -792,26 +795,25 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
   <p class="lead">Valores en dólares, con IVA incluido en el ítem y en el rubro. El desglose
     neto / IVA está en el total, más abajo.</p>
   <div class="bar"><span class="seg" style="flex:1"></span></div>
-  <ul class="legend"><li><i class="dot d0"></i>Confort · losa radiante <b class="rv">U$D 2.946</b></li></ul>
-  <div class="opts" role="group" style="margin:14px 0 6px" aria-label="Elegir opción de termostato">
-    <button class="opt" data-o="a" aria-pressed="true" onclick="setOpt('a')">
-      <span class="opt-tag">Opción A</span><b>Pantalla táctil Shelly Wall Display</b>
-      <small>Pantalla de vidrio a color de 4" en cada zona.</small>
-      <span class="opt-val">U$D 2.946</span></button>
-    <button class="opt" data-o="b" aria-pressed="false" onclick="setOpt('b')">
-      <span class="opt-tag">Opción B</span><b>Termostato MOES WiFi con perilla</b>
-      <small>Termostato con perilla y pantalla redonda, integrado a Control4.</small>
-      <span class="opt-val">U$D 2.249</span></button>
+  <ul class="legend"><li><i class="dot d0"></i>Confort · losa radiante <b class="mx-total">U$D 2.946</b></li></ul>
+  <div class="mix">
+    <div class="mix-row"><div class="mix-info"><b>Pantalla táctil Shelly Wall Display</b>
+      <small>Para los lugares centrales · U$D 216 c/u</small></div>
+      <div class="mxs"><button aria-label="Una pantalla menos" onclick="mx('w',-1)">−</button><span class="mx-w">13</span><button aria-label="Una pantalla más" onclick="mx('w',1)">+</button></div></div>
+    <div class="mix-row"><div class="mix-info"><b>Termostato MOES WiFi con perilla</b>
+      <small>Para los lugares más generales · U$D 155 c/u</small></div>
+      <div class="mxs"><button aria-label="Un termostato menos" onclick="mx('m',-1)">−</button><span class="mx-m">0</span><button aria-label="Un termostato más" onclick="mx('m',1)">+</button></div></div>
+    <div class="mix-foot"><span class="mx-left">13 de 13 zonas cubiertas</span><span class="mx-total">U$D 2.946</span></div>
   </div>
   <p class="hint">👆 Tocá el rubro para ver el detalle</p>
   <article class="rub">
     <button class="rub-head" onclick="tog(this)" aria-expanded="false">
       <span class="rub-name">Confort · losa radiante</span><span class="tap-badge dark">Tocá para abrir</span>
-      <span class="rub-val rv">U$D 2.946</span><span class="arr" aria-hidden="true">▾</span>
+      <span class="rub-val mx-total">U$D 2.946</span><span class="arr" aria-hidden="true">▾</span>
     </button>
     <div class="rub-body"><div class="tw"><table>
       <thead><tr><th>Ítem</th><th class="num">Cant.</th><th class="num">Precio unitario</th><th class="num">Subtotal</th></tr></thead>
-      <tbody><tr class="oa"><td>Pantalla táctil de pared Shelly Wall Display 4", con función termostato</td><td class="num">13</td><td class="num">U$D 216<span class="iva"> · IVA 21% incl.</span></td><td class="num">U$D 2.808</td></tr><tr class="ob"><td>Termostato MOES WiFi con perilla y pantalla, para losa radiante</td><td class="num">13</td><td class="num">U$D 155<span class="iva"> · IVA 21% incl.</span></td><td class="num">U$D 2.013</td></tr><tr><td>Relé de potencia Shelly 1 Gen3, 16 A</td><td class="num">6</td><td class="num">U$D 23<span class="iva"> · IVA 21% incl.</span></td><td class="num">U$D 138</td></tr><tr class="ob"><td>Driver de integración a Control4 (una licencia para toda la casa)</td><td class="num">1</td><td class="num">U$D 98<span class="iva"> · IVA 21% incl.</span></td><td class="num">U$D 98</td></tr></tbody>
+      <tbody><tr id="r-w"><td>Pantalla táctil de pared Shelly Wall Display 4", con función termostato</td><td class="num mx-w">13</td><td class="num">U$D 216<span class="iva"> · IVA 21% incl.</span></td><td class="num" id="s-w"></td></tr><tr id="r-m"><td>Termostato MOES WiFi con perilla y pantalla, para losa radiante</td><td class="num mx-m">0</td><td class="num">U$D 155<span class="iva"> · IVA 21% incl.</span></td><td class="num" id="s-m"></td></tr><tr><td>Relé de potencia Shelly 1 Gen3, 16 A</td><td class="num">6</td><td class="num">U$D 23<span class="iva"> · IVA 21% incl.</span></td><td class="num">U$D 138</td></tr><tr id="r-d"><td>Driver de integración a Control4 (una licencia para toda la casa)</td><td class="num">1</td><td class="num">U$D 98<span class="iva"> · IVA 21% incl.</span></td><td class="num">U$D 98</td></tr></tbody>
     </table></div></div>
   </article>
   <div class="totals">
@@ -842,7 +844,7 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
   <h2>Particulares de este adicional</h2>
   <p class="lead">Lo que da por supuesto esta propuesta.</p>
   <div class="pay">
-    <div class="stage"><span><b style="display:block">Alcance: provisión de equipos</b> Este adicional cubre <span class="oa">las 13 pantallas y los 6 relés</span><span class="ob">los 13 termostatos, los 6 relés y el driver de Control4</span>. La colocación y la configuración no están incluidas en este importe.</span></div>
+    <div class="stage"><span><b style="display:block">Alcance: provisión de equipos</b> Este adicional cubre <span class="mx-desc"></span>. La colocación y la configuración no están incluidas en este importe.</span></div>
     <div class="stage"><span><b style="display:block">Instalación preparada</b> La instalación de la casa ya quedó preparada para un termostato por zona. No hace falta obra eléctrica nueva.</span></div>
     <div class="stage"><span><b style="display:block">Potencia por zona</b> Las 6 zonas de mayor potencia se comandan con un relé de 16 A. En las otras 7, el termostato comanda la losa directamente, hasta 900 W por zona. Si al instalar alguna de esas 7 supera ese valor, lleva un relé adicional que se cotiza aparte.</span></div>
     <div class="stage"><span><b style="display:block">Regulación por temperatura ambiente</b> Cada termostato regula según la temperatura del ambiente que mide su propio sensor. No lleva sonda de piso.</span></div>
@@ -922,19 +924,20 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
       <span class="dev-title">¿Se pueden manejar desde Control4?</span>
       <span class="tap-badge dark">Tocá para abrir</span><span class="arr" aria-hidden="true">▾</span></button>
       <div class="dev-body"><p>Sí, en las dos opciones. La temperatura de cada zona también se
-        puede ver y ajustar desde Control4, junto con el resto de la casa.<span class="ob"> En la
-        opción B lo hace un driver de integración: una sola licencia para toda la casa, ya incluida
-        en la inversión.</span></p></div></article>
+        puede ver y ajustar desde Control4, junto con el resto de la casa. Los termostatos MOES se suman con un driver de
+        integración: una sola licencia para toda la casa, incluida en la inversión cuando eligen
+        al menos uno.</p></div></article>
     <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
       <span class="dev-title">¿Qué pasa si se corta internet?</span><span class="arr" aria-hidden="true">▾</span></button>
       <div class="dev-body"><p>Cada termostato sigue funcionando por su cuenta: mide el
         ambiente y comanda su zona sin depender de internet.</p></div></article>
     <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
-      <span class="dev-title">¿Qué diferencia hay entre las dos opciones?</span><span class="arr" aria-hidden="true">▾</span></button>
+      <span class="dev-title">¿Qué diferencia hay entre los dos modelos?</span><span class="arr" aria-hidden="true">▾</span></button>
       <div class="dev-body"><p>Las dos hacen lo mismo: miden el ambiente, comandan la losa y
-        se manejan desde Control4. La opción A es una pantalla táctil de vidrio de 4", más
-        vistosa en la pared. La opción B es un termostato con perilla y pantalla redonda, más
-        simple de usar con la mano y más económico.</p></div></article>
+        se manejan desde Control4. La Shelly Wall Display es una pantalla táctil de vidrio
+        de 4", más vistosa: ideal para living, cocina o los lugares que más se ven. El MOES es un
+        termostato con perilla y pantalla redonda, más simple y más económico: ideal para
+        dormitorios, baños y lugares de paso.</p></div></article>
     <article class="dev"><button class="dev-head" onclick="tog(this)" aria-expanded="false">
       <span class="dev-title">¿Qué pasa si un termostato falla?</span><span class="arr" aria-hidden="true">▾</span></button>
       <div class="dev-body"><p>Tiene la garantía del fabricante y nosotros gestionamos el
@@ -948,7 +951,7 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
   <p class="lead" style="margin:0 auto 8px">Con su confirmación compramos los equipos.</p>
   <div class="chk" style="max-width:520px;margin:22px auto;text-align:left">
     <input type="checkbox" id="ok" onchange="conf()">
-    <label for="ok">Leí el adicional y quiero avanzar con la <span class="oa">opción A (pantallas Shelly Wall Display)</span><span class="ob">opción B (termostatos MOES WiFi)</span>.</label>
+    <label for="ok">Leí el adicional y quiero avanzar con <span class="mx-desc"></span>.</label>
   </div>
   <a class="btn" id="go" href="#" aria-disabled="true" rel="noopener">Avanzar por WhatsApp</a>
   <p style="margin-top:24px;color:var(--grey);font-size:13px">Queda funcionando y documentado.</p>
@@ -1032,10 +1035,10 @@ M2736 1708 c3 -13 19 -51 35 -85 l28 -63 215 0 c128 0 216 4 216 9 0 6 -30 44
 </svg></span>
 </button>
 <script>
-var OPT={a:{"subs":[2808,138],"neto":2435,"iva":511,"txt":"opción A: 13 pantallas Shelly Wall Display y 6 relés"},
-b:{"subs":[2012.66,138,98.31],"neto":1858.65,"iva":390.32,"txt":"opción B: 13 termostatos MOES WiFi, 6 relés y el driver de Control4"}};
-var CUR=(/[?&]opt=b\b/.test(location.search))?'b':'a';
-var M=OPT[CUR];
+var P={w:216, m:154.82, r:23, d:98.31, wn:178.512, mn:127.95, rn:19.008, dn:81.25, R:6, Z:13};
+var Q=(function(){var q=location.search, w=/[?&]w=(\d+)/.exec(q), m=/[?&]m=(\d+)/.exec(q);
+  var W=w?Math.min(13,+w[1]):13, Mm=m?Math.min(13-W,+m[1]):(w?13-W:0); return {w:W,m:Mm};})();
+var M={};
 var WA='5493518643455';
 function num(v){return Math.round(v).toLocaleString('es-AR');}
 function fmt(v){return 'U$D\u00a0'+num(v);}
@@ -1053,19 +1056,50 @@ function refit(){
 }
 window.addEventListener('resize',refit);
 /* totals: the single payment stage consumes the whole equipment total */
+function calc(){
+  var d=Q.m>0?1:0;
+  M.subs=[Q.w*P.w, Q.m*P.m, P.R*P.r, d*P.d];
+  var tot=M.subs.reduce(function(a,b){return a+b;},0);
+  M.neto=Q.w*P.wn+Q.m*P.mn+P.R*P.rn+d*P.dn; M.iva=tot-M.neto;
+  var parts=[];
+  if(Q.w) parts.push(Q.w+(Q.w===1?' pantalla Shelly Wall Display':' pantallas Shelly Wall Display'));
+  if(Q.m) parts.push(Q.m+(Q.m===1?' termostato MOES WiFi':' termostatos MOES WiFi'));
+  parts.push(P.R+' relés de potencia');
+  if(d) parts.push('el driver de Control4');
+  M.txt=parts.length>1?parts.slice(0,-1).join(', ')+' y '+parts[parts.length-1]:parts[0];
+}
 function totals(){ var eq=M.subs.reduce(function(a,b){return a+b;},0); return {eq:eq, total:eq}; }
 function renderMoney(){
   var t=totals();
   T('t-neto', fmt(M.neto)); T('t-iva', fmt(M.iva)); T('t-total', fmt(t.total));
   T('p-eq', fmt(t.eq)); T('gt', fmt(t.total));
-  document.querySelectorAll('.rv').forEach(function(e){e.textContent=fmt(t.total);});
-  var msg='Hola Nova Domus, revisé el adicional de PY-2026-024 La Deseada (termostatos de la losa radiante) y quiero avanzar con la '+M.txt+', por '+fmt(t.total)+'.';
+  document.querySelectorAll('.mx-total').forEach(function(e){e.textContent=fmt(t.total);});
+  document.querySelectorAll('.mx-desc').forEach(function(e){e.textContent=M.txt;});
+  var msg='Hola Nova Domus, revisé el adicional de PY-2026-024 La Deseada (termostatos de la losa radiante) y quiero avanzar con '+M.txt+', por '+fmt(t.total)+'.';
   document.getElementById('go').setAttribute('href','https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
 }
-function setOpt(o){
-  CUR=o; M=OPT[o];
-  document.documentElement.setAttribute('data-opt',o);
-  document.querySelectorAll('.opt').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.o===o?'true':'false');});
+function mx(k,dlt){
+  var o=k==='w'?'m':'w';
+  if(dlt>0){ if(Q.w+Q.m<P.Z){Q[k]++;} else if(Q[o]>0){Q[k]++;Q[o]--;} }
+  else if(Q[k]>0){Q[k]--;}
+  draw();
+}
+function draw(){
+  calc();
+  document.querySelectorAll('.mx-w').forEach(function(e){e.textContent=Q.w;});
+  document.querySelectorAll('.mx-m').forEach(function(e){e.textContent=Q.m;});
+  var left=P.Z-Q.w-Q.m;
+  document.querySelectorAll('.mx-left').forEach(function(e){
+    e.textContent=left?('Faltan '+left+(left===1?' zona':' zonas')+' sin termostato'):'13 de 13 zonas cubiertas';
+    e.classList.toggle('warn',left>0);});
+  document.querySelectorAll('.mxs').forEach(function(g){
+    var b=g.querySelectorAll('button'), k=g.querySelector('.mx-w')?'w':'m', o=k==='w'?'m':'w';
+    b[0].disabled=Q[k]===0; b[1].disabled=(Q.w+Q.m>=P.Z&&Q[o]===0);});
+  T('s-w',fmt(M.subs[0])); T('s-m',fmt(M.subs[1]));
+  document.getElementById('r-w').classList.toggle('hide',!Q.w);
+  document.getElementById('r-m').classList.toggle('hide',!Q.m);
+  document.getElementById('r-d').classList.toggle('hide',!Q.m);
+  document.getElementById('dev-drv').classList.toggle('hide',!Q.m);
   renderMoney(); refit();
 }
 function conf(){
@@ -1112,7 +1146,7 @@ function onScroll(){
   links.forEach(function(a){a.classList.toggle('on',a===cur2);});
 }
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
-setOpt(CUR); thermo(22);
+draw(); thermo(22);
 </script>
 <script>
 (function(){
